@@ -9,10 +9,15 @@
 <meta property="og:title" content="HouseDesign.ph">
 <meta property="og:description" content="The online marketplace for Filipino house plans, sold by PRC-licensed architects.">
 <meta property="og:url" content="https://housedesign.ph/">
+<meta property="og:image" content="https://housedesign.ph/og-image.png">
+<meta property="og:site_name" content="HouseDesign.ph">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://housedesign.ph/">
+<meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#FAF8F5">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
@@ -356,6 +361,16 @@ table.t td .sub{display:block;font-size:.78rem;color:var(--ink-2)}
 .inline-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .inline-form input{border:1px solid var(--line-2);background:var(--bg);border-radius:var(--r);padding:.5em .7em;font-size:.88rem;min-width:0;flex:1 1 180px}
 .formcard{background:var(--surface);border:1px solid var(--line);padding:10px 12px;font-size:.84rem;margin-top:8px;border-radius:var(--r)}
+.consent{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--line-2);box-shadow:0 -6px 24px rgba(0,0,0,.08);padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.consent .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:0}
+.consent p{font-size:.88rem;max-width:68ch;color:var(--ink)}
+.consent .btns{display:flex;gap:8px;flex-wrap:wrap}
+.footbtn{background:none;border:0;padding:0;font:inherit;font-size:.86rem;color:color-mix(in srgb,var(--band-ink) 78%,transparent);cursor:pointer;text-align:left}
+.footbtn:hover{color:var(--band-ink)}
+.prose{max-width:72ch}
+.prose h2{font-size:1.6rem;margin-top:32px}
+.prose p,.prose li{margin-top:10px;color:var(--ink)}
+.prose ul{padding-left:20px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.7em 1.2em;border-radius:var(--r);font-size:.88rem;z-index:20;max-width:calc(100% - 32px)}
 
 /* featured architects: cream band + swipe carousel */
@@ -419,19 +434,19 @@ table.t td .sub{display:block;font-size:.78rem;color:var(--ink-2)}
 
 <header class="top">
   <div class="wrap" style="position:relative">
-    <a class="logo" href="#home" aria-label="HouseDesign.ph home"><span class="lg-cell"><svg viewBox="0 0 64 64" width="26" height="26" fill="none" aria-hidden="true"><path d="M26 56H8V8H56V56H40" stroke="#1A1A1A" stroke-width="5" stroke-linecap="square"/><path d="M32 8V28M32 28H44" stroke="#1A1A1A" stroke-width="3" stroke-linecap="square"/><path d="M26 56V42" stroke="#1A1A1A" stroke-width="3.4" stroke-linecap="square"/><path d="M26 42A14 14 0 0 1 40 56" stroke="#1A1A1A" stroke-width="3"/></svg></span><span class="lg-word">HOUSEDESIGN.PH</span></a>
+    <a class="logo" href="/" aria-label="HouseDesign.ph home"><span class="lg-cell"><svg viewBox="0 0 64 64" width="26" height="26" fill="none" aria-hidden="true"><path d="M26 56H8V8H56V56H40" stroke="#1A1A1A" stroke-width="5" stroke-linecap="square"/><path d="M32 8V28M32 28H44" stroke="#1A1A1A" stroke-width="3" stroke-linecap="square"/><path d="M26 56V42" stroke="#1A1A1A" stroke-width="3.4" stroke-linecap="square"/><path d="M26 42A14 14 0 0 1 40 56" stroke="#1A1A1A" stroke-width="3"/></svg></span><span class="lg-word">HOUSEDESIGN.PH</span></a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
     <nav class="main" id="mainNav" aria-label="Main">
-      <a href="#browse" data-nav="browse">Browse plans</a>
-      <a href="#how-it-works" data-nav="how-it-works">How it works</a>
-      <a href="#sell" data-nav="sell">Sell your plans</a>
-      <a href="#waitlist" data-nav="waitlist">Join the waitlist</a>
-      <a href="#seller-center" data-nav="seller-center">Seller Center</a>
-      <a href="#admin" data-nav="admin" id="navAdmin" hidden>Admin</a>
-      <a href="#sign-in" data-nav="sign-in" id="navSignIn">Sign in</a>
+      <a href="/browse" data-nav="browse">Browse plans</a>
+      <a href="/how-it-works" data-nav="how-it-works">How it works</a>
+      <a href="/sell" data-nav="sell">Sell your plans</a>
+      <a href="/waitlist" data-nav="waitlist">Join the waitlist</a>
+      <a href="/seller-center" data-nav="seller-center">Seller Center</a>
+      <a href="/admin" data-nav="admin" id="navAdmin" hidden>Admin</a>
+      <a href="/sign-in" data-nav="sign-in" id="navSignIn">Sign in</a>
       <button type="button" class="navbtn" id="navSignOut" hidden>Sign out</button>
     </nav>
-    <a class="btn outline-gold hdr-cta" href="#sell" style="padding:.6em 1em">Open an architect shop</a>
+    <a class="btn outline-gold hdr-cta" href="/sell" style="padding:.6em 1em">Open an architect shop</a>
   </div>
 </header>
 
@@ -440,24 +455,25 @@ table.t td .sub{display:block;font-size:.78rem;color:var(--ink-2)}
 <footer>
   <div class="wrap cols">
     <div>
-      <a class="logo" href="#home" aria-label="HouseDesign.ph home" style="color:var(--band-ink)"><span class="lg-cell"><svg viewBox="0 0 64 64" width="26" height="26" fill="none" aria-hidden="true"><path d="M26 56H8V8H56V56H40" stroke="#1A1A1A" stroke-width="5" stroke-linecap="square"/><path d="M32 8V28M32 28H44" stroke="#1A1A1A" stroke-width="3" stroke-linecap="square"/><path d="M26 56V42" stroke="#1A1A1A" stroke-width="3.4" stroke-linecap="square"/><path d="M26 42A14 14 0 0 1 40 56" stroke="#1A1A1A" stroke-width="3"/></svg></span><span class="lg-word">HOUSEDESIGN.PH</span></a>
+      <a class="logo" href="/" aria-label="HouseDesign.ph home" style="color:var(--band-ink)"><span class="lg-cell"><svg viewBox="0 0 64 64" width="26" height="26" fill="none" aria-hidden="true"><path d="M26 56H8V8H56V56H40" stroke="#1A1A1A" stroke-width="5" stroke-linecap="square"/><path d="M32 8V28M32 28H44" stroke="#1A1A1A" stroke-width="3" stroke-linecap="square"/><path d="M26 56V42" stroke="#1A1A1A" stroke-width="3.4" stroke-linecap="square"/><path d="M26 42A14 14 0 0 1 40 56" stroke="#1A1A1A" stroke-width="3"/></svg></span><span class="lg-word">HOUSEDESIGN.PH</span></a>
       <p style="margin-top:12px;font-size:.86rem;color:color-mix(in srgb,var(--band-ink) 70%,transparent);max-width:34ch">The online marketplace for Filipino house plans, sold by PRC-licensed architects.</p>
     </div>
     <div><h5>For lot owners</h5><ul>
-      <li><a href="#browse">Browse all plans</a></li>
-      <li><a href="#browse" data-style="Modern Tropical">Modern tropical</a></li>
-      <li><a href="#browse" data-firewall="1">Small lot and firewall</a></li>
-      <li><a href="#how-it-works">How buying works</a></li>
+      <li><a href="/browse">Browse all plans</a></li>
+      <li><a href="/browse" data-style="Modern Tropical">Modern tropical</a></li>
+      <li><a href="/browse" data-firewall="1">Small lot and firewall</a></li>
+      <li><a href="/how-it-works">How buying works</a></li>
     </ul></div>
     <div><h5>For architects</h5><ul>
-      <li><a href="#sell">Open a seller shop</a></li>
-      <li><a href="#seller-center">Seller Center</a></li>
-      <li><a href="#sell">PRC verification</a></li>
+      <li><a href="/sell">Open a seller shop</a></li>
+      <li><a href="/seller-center">Seller Center</a></li>
+      <li><a href="/sell">PRC verification</a></li>
     </ul></div>
     <div><h5>Legal and support</h5><ul>
-      <li><a href="#how-it-works">Refund policy</a></li>
+      <li><a href="/how-it-works">Refund policy</a></li>
       <li><span style="color:color-mix(in srgb,var(--band-ink) 55%,transparent)">Terms of service (at launch)</span></li>
-      <li><span style="color:color-mix(in srgb,var(--band-ink) 55%,transparent)">Data privacy policy, RA 10173 (at launch)</span></li>
+      <li><a href="/privacy">Privacy policy (RA 10173)</a></li>
+      <li><button type="button" class="footbtn" id="cookieSettings">Cookie settings</button></li>
     </ul></div>
   </div>
   <div class="wrap legal">
@@ -683,7 +699,7 @@ const ico={
 };
 
 function card(p){
-  return `<a class="card" href="#plan-${p.slug}">
+  return `<a class="card" href="/plans/${p.slug}">
     <div class="art">${art(p,{w:400,h:250})}<div class="chips">${p.real?'<span class="chip">PRC-Verified</span>':'<span class="chip sample">Sample</span>'}${p.interiors?'<span class="chip int">Interiors</span>':""}${p.firewall?'<span class="chip fw">Firewall ready</span>':""}</div></div>
     <div class="body">
       <span class="style">${esc(p.style)} · ${p.storeys}-storey</span>
@@ -734,7 +750,7 @@ function viewHome(){
     <div><span class="eyebrow">For PRC-licensed architects</span>
       <h2 style="margin-top:10px">Earn from the plans you've already drawn.</h2>
       <p class="muted" style="margin-top:16px;max-width:52ch">Open your own shop, set your own prices, and get paid straight to your bank every Monday.</p>
-      <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn gold" href="#sell">Apply as a pioneer seller</a></div></div>
+      <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn gold" href="/sell">Apply as a pioneer seller</a></div></div>
     <div class="split" aria-label="What sellers get">
       <div class="row"><span>Your shop, your prices</span><span>✓</span></div>
       <div class="row"><span>Files locked until the buyer pays</span><span>✓</span></div>
@@ -760,10 +776,10 @@ function featuredHTML(){
       <span class="who">${esc(st.prof)}${st.prof==="Civil engineer"?" + partner architect":""} · ${esc(st.place)} · ${st.real?"PRC-Verified":"Sample shop"}</span>
       <h3>${esc(st.name)}</h3>
       <p class="blurb">${esc(st.blurb)}</p>
-      <a class="btn dark" href="#browse" data-studio="${st.id}">View shop</a>
+      <a class="btn dark" href="/browse" data-studio="${st.id}">View shop</a>
     </div>
     <div class="car" id="car" tabindex="0" aria-roledescription="carousel" aria-label="${esc(st.name)} plans">
-      ${plans.map((p,i)=>`<a class="slide${i===0?" on":""}" href="#plan-${p.slug}" aria-label="${esc(p.name)}, ${i+1} of ${plans.length}">
+      ${plans.map((p,i)=>`<a class="slide${i===0?" on":""}" href="/plans/${p.slug}" aria-label="${esc(p.name)}, ${i+1} of ${plans.length}">
         <div class="pic">${art(p,{w:400,h:300})}${p.real?"":'<span class="chip sample">Sample</span>'}</div>
         <b>${esc(p.name)}</b>
         <span class="meta">${esc(p.style)} · ${p.storeys}-storey · ${p.fa} sqm · lot ${p.lotW} × ${p.lotD} m</span>
@@ -857,7 +873,7 @@ function bindBrowse(){
 function viewPlan(p){
   const views=planViews(p);
   const sheetList=Object.entries(SHEETS).map(([k,d])=>`<div><h4>${d.name} <small>${d.req?"· required":"· optional"}</small></h4><ul>${d.items.map(([c,t])=>`<li><code>${c}</code><span>${t}</span></li>`).join("")}</ul></div>`).join("");
-  return `<div class="wrap crumbs"><a href="#browse">Browse plans</a> / ${esc(p.style)} / ${esc(p.name)}</div>
+  return `<div class="wrap crumbs"><a href="/browse">Browse plans</a> / ${esc(p.style)} / ${esc(p.name)}</div>
   <div class="wrap plan">
     <div class="gallery">
       <div class="sheet main" id="mainView">${views[0][1]}</div>
@@ -887,7 +903,7 @@ function viewPlan(p){
     </div>
     <div class="buy">
       <div><span class="eyebrow">${esc(p.style)} · ${p.storeys}-storey${p.firewall?" · Firewall ready":""}</span><h1 style="margin-top:8px">${esc(p.name)}</h1></div>
-      <div class="seller">${p.real?`Sold by <a href="#browse" data-studio="${p.studio}"><b>${esc(studioOf(p).name)}</b></a> · PRC-Verified ${esc(studioOf(p).prof.toLowerCase())} · PRC ${esc(studioOf(p).prc)} · ${esc(studioOf(p).place)}`:`${studioOf(p)?`Sold by <a href="#browse" data-studio="${p.studio}"><b>${esc(studioOf(p).name)}</b></a> · ${esc(studioOf(p).prof)} · ${esc(studioOf(p).place)}<br>`:""}<b>Sample listing.</b> Real listings show the seller's PRC number here.`}</div>
+      <div class="seller">${p.real?`Sold by <a href="/browse" data-studio="${p.studio}"><b>${esc(studioOf(p).name)}</b></a> · PRC-Verified ${esc(studioOf(p).prof.toLowerCase())} · PRC ${esc(studioOf(p).prc)} · ${esc(studioOf(p).place)}`:`${studioOf(p)?`Sold by <a href="/browse" data-studio="${p.studio}"><b>${esc(studioOf(p).name)}</b></a> · ${esc(studioOf(p).prof)} · ${esc(studioOf(p).place)}<br>`:""}<b>Sample listing.</b> Real listings show the seller's PRC number here.`}</div>
       ${p.real&&p.desc?`<p style="white-space:pre-line">${esc(p.desc)}</p>`:""}
       <fieldset class="tiers"><legend class="eyebrow" style="margin-bottom:8px">Choose a package</legend>
         <label class="tier"><input type="radio" name="tier" value="1" checked><b>Complete Plans</b><span class="p">${peso(p.t1)}</span>
@@ -896,8 +912,8 @@ function viewPlan(p){
           <p>Everything in Complete Plans, plus a signed and sealed hard copy for your lot. You give your name, lot address and lot size after checkout.</p></label>
       </fieldset>
       <div class="actions">
-        <a class="btn" href="#waitlist" id="buyBtn">Join the waitlist to buy</a>
-        <a class="btn ghost" href="#waitlist">Ask the architect (opens at launch)</a>
+        <a class="btn" href="/waitlist" id="buyBtn">Join the waitlist to buy</a>
+        <a class="btn ghost" href="/waitlist">Ask the architect (opens at launch)</a>
       </div>
       <p class="note" id="tierNote">Checkout opens at launch. Pay with GCash, Maya, cards or bank transfer through PayMongo.</p>
     </div>
@@ -963,7 +979,7 @@ function viewSell(){
         <li>${ico.check}<span>A declaration on every upload: your original design, or a client-owned design with the client's permission.</span></li>
         <li>${ico.check}<span>Your bank details for payouts, verified by PayMongo.</span></li>
       </ul>
-      <p style="margin-top:18px"><a class="btn ghost" href="#seller-center">Open the Seller Center</a></p>
+      <p style="margin-top:18px"><a class="btn ghost" href="/seller-center">Open the Seller Center</a></p>
       <h2 style="font-size:2rem;margin-top:40px">When you get paid</h2>
       <div class="scroll-x" style="margin-top:14px"><table class="t"><tbody>
         <tr><td class="muted">Complete Plans</td><td>Next Monday after the sale</td></tr>
@@ -972,7 +988,7 @@ function viewSell(){
       </tbody></table></div>
     </div>
     <div style="display:flex;flex-direction:column;gap:28px">
-      <div class="panel"><h3>Fees</h3><p class="note" style="margin-top:6px">Selling fees and payout amounts are shown in the Seller Center after you create an account.</p><p style="margin-top:12px"><a class="btn sm ghost" href="#seller-center">Open the Seller Center</a></p></div>
+      <div class="panel"><h3>Fees</h3><p class="note" style="margin-top:6px">Selling fees and payout amounts are shown in the Seller Center after you create an account.</p><p style="margin-top:12px"><a class="btn sm ghost" href="/seller-center">Open the Seller Center</a></p></div>
       ${joinForm("architect")}
     </div>
   </div></section>`;
@@ -995,7 +1011,7 @@ function joinForm(kind){
   return `<form class="join" data-kind="${kind}" novalidate>
     <span class="eyebrow">${b?"For lot owners":"For PRC-licensed architects"}</span>
     <h3>${b?"Get a launch discount":"Apply as a Pioneer Seller"}</h3>
-    <p class="muted" style="font-size:.88rem">${b?"We'll email your discount code when checkout opens.":`First 50 verified architects get a Pioneer badge and front-page placement at launch. Ready now? <a href="#seller-center">Create an account and apply</a>.`}</p>
+    <p class="muted" style="font-size:.88rem">${b?"We'll email your discount code when checkout opens.":`First 50 verified architects get a Pioneer badge and front-page placement at launch. Ready now? <a href="/seller-center">Create an account and apply</a>.`}</p>
     <div class="row2">
       <label class="field"><span>Full name</span><input type="text" id="${kind}-name" name="name" autocomplete="name" required></label>
       <label class="field"><span>Email</span><input type="email" id="${kind}-email" name="email" autocomplete="email" required></label>
@@ -1045,7 +1061,7 @@ function renderAcct(){
   const si=document.getElementById("navSignIn"),so=document.getElementById("navSignOut"),ad=document.getElementById("navAdmin");
   if(si) si.hidden=!!ME.user; if(so) so.hidden=!ME.user; if(ad) ad.hidden=ME.profile?.role!=="admin";
 }
-async function signOut(){await sb?.auth.signOut();RS.listings=null;RS.draft=null;RA.sellers=null;await loadMe();location.hash="home";}
+async function signOut(){await sb?.auth.signOut();RS.listings=null;RS.draft=null;RA.sellers=null;await loadMe();go("home");}
 
 /* live listings from approved shops */
 async function loadLive(){
@@ -1085,7 +1101,7 @@ function authErr(e){const m=(e.message||"").toLowerCase();
   return "That didn't work: "+e.message;}
 function viewSignIn(){
   if(ME.user) return `<section><div class="wrap" style="max-width:560px"><div class="panel"><h2>You're signed in</h2><p class="note" style="margin-top:6px">Signed in as ${esc(ME.user.email)}.</p>
-    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><a class="btn" href="#seller-center">Go to Seller Center</a><button class="btn ghost" type="button" data-signout>Sign out</button></div></div></div></section>`;
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><a class="btn" href="/seller-center">Go to Seller Center</a><button class="btn ghost" type="button" data-signout>Sign out</button></div></div></div></section>`;
   const m=AUTH_MODE;
   return `<section><div class="wrap" style="max-width:560px">
     <span class="eyebrow">${m==="up"?"Create an account":m==="forgot"?"Reset your password":"Sign in"}</span>
@@ -1127,12 +1143,13 @@ function bindSignIn(){
     btn.disabled=false;
     if(res.error) return say(authErr(res.error));
     if(AUTH_MODE==="forgot") return say("Check your email for a link to set a new password.",true);
+    if(AUTH_MODE==="up") track("sign_up");
     if(AUTH_MODE==="up"&&!res.data.session) return say("Almost done. Check your email and tap the confirmation link to activate your account.",true);
-    await loadMe();const to=returnTo||"seller-center";returnTo="";location.hash=to;
+    await loadMe();const to=returnTo||"seller-center";returnTo="";go(to);
   });
 }
 function viewReset(){
-  if(!ME.user) return msgPage("Reset link expired","Open the reset link from your email again, or <a href=\"#sign-in\" data-am-forgot>request a new one</a>.");
+  if(!ME.user) return msgPage("Reset link expired","Open the reset link from your email again, or <a href=\"/sign-in\" data-am-forgot>request a new one</a>.");
   return `<section><div class="wrap" style="max-width:560px"><span class="eyebrow">Reset your password</span><h1 style="margin-top:10px;font-size:clamp(2rem,4vw,2.8rem)">Choose a new password</h1>
     <form class="join" id="resetForm" novalidate style="margin-top:20px"><label class="field"><span>New password</span><input type="password" id="rp-pass" autocomplete="new-password" minlength="8" required></label>
     <button class="btn" type="submit">Save password</button><p class="form-msg" role="status" aria-live="polite"></p></form></div></section>`;
@@ -1144,7 +1161,7 @@ function bindReset(){
     if(p.length<8){msg.className="form-msg err";msg.textContent="Use at least 8 characters.";return;}
     const {error}=await sb.auth.updateUser({password:p});
     if(error){msg.className="form-msg err";msg.textContent=authErr(error);return;}
-    toast("Password saved. You're signed in.");location.hash="seller-center";});
+    toast("Password saved. You're signed in.");go("seller-center");});
 }
 
 /* ---------- waitlist ---------- */
@@ -1161,6 +1178,7 @@ function bindForms(){
     const {error}=await sb.from("waitlist").insert({kind,name:d.name,email:d.email.toLowerCase(),place:d.place||null,lot_w:+d.lotW||null,lot_d:+d.lotD||null,prc_no:d.prc||null,plans:d.plans?+d.plans:null,portfolio:d.portfolio||null});
     if(error&&error.code!=="23505"){btn.disabled=false;msg.classList.add("err");msg.textContent="That didn't save. Check your details and try again.";return;}
     f.outerHTML=doneBox(kind,d.name);
+    track(kind==="buyer"?"lead":"architect_lead",{kind});
   }));
 }
 
@@ -1185,7 +1203,7 @@ function signInPrompt(title,body,to){
   return `<section><div class="wrap" style="max-width:640px"><span class="eyebrow">${title}</span><h1 style="margin-top:10px;font-size:clamp(2rem,4vw,2.8rem)">${body}</h1>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><button class="btn" type="button" data-auth="up" data-to="${to}">Create an account</button><button class="btn ghost" type="button" data-auth="in" data-to="${to}">Sign in</button></div></div></section>`;
 }
-function bindAuthButtons(){document.querySelectorAll("[data-auth]").forEach(b=>b.addEventListener("click",()=>{AUTH_MODE=b.dataset.auth;returnTo=b.dataset.to||"";location.hash="sign-in";}));}
+function bindAuthButtons(){document.querySelectorAll("[data-auth]").forEach(b=>b.addEventListener("click",()=>{AUTH_MODE=b.dataset.auth;returnTo=b.dataset.to||"";go("sign-in");}));}
 
 function viewSeller(){
   if(!sb) return msgPage("Seller Center is unavailable","We can't reach the server right now. Try again in a few minutes.");
@@ -1236,7 +1254,7 @@ function bindApply(){
     const {error}=await sb.from("sellers").insert({...d,user_id:ME.user.id});
     btn.disabled=false;
     if(error){err.textContent="That didn't save: "+error.message;return;}
-    await loadMe();RS.listings=null;RS.tab="overview";route();window.scrollTo(0,0);toast("Application sent. We'll check your PRC license.");});
+    await loadMe();RS.listings=null;RS.tab="overview";route();window.scrollTo(0,0);toast("Application sent. We'll check your PRC license.");track("seller_application");});
 }
 
 function scOverview(){
@@ -1270,7 +1288,7 @@ function scListings(){
       <td><span class="pill ${LSTAT[l.status][1]}">${LSTAT[l.status][0]}</span>${l.admin_note&&(l.status==="changes"||l.status==="rejected")?`<span class="sub" style="margin-top:4px;max-width:28ch">${esc(l.admin_note)}</span>`:""}</td>
       <td class="num">${peso(l.price_complete)}</td><td class="num">${l.offers_sealed?peso(l.price_sealed):"—"}</td><td class="num">${fmtD(l.updated_at)}</td>
       <td><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-        ${l.status==="live"?`<a class="lnk" href="#plan-${esc(l.slug)}">View</a>`:""}
+        ${l.status==="live"?`<a class="lnk" href="/plans/${esc(l.slug)}">View</a>`:""}
         <button type="button" class="lnk" data-edit="${l.id}">Edit</button>
         ${l.status!=="live"?(RS.del===l.id?`<span class="note">Delete for good?</span><button type="button" class="lnk" style="color:var(--err)" data-delyes="${l.id}">Delete</button><button type="button" class="lnk" data-delno>Keep</button>`:`<button type="button" class="lnk" data-del="${l.id}">Delete</button>`):""}
       </div></td></tr>`).join("")}
@@ -1442,7 +1460,7 @@ function bindSeller(){
   if(!ME.user||!sb) return;
   if(!ME.seller){bindApply();return;}
   document.querySelectorAll("[data-sc]").forEach(b=>b.addEventListener("click",()=>{if(RS.busy)return;RS.tab=b.dataset.sc;RS.err="";RS.del=null;scRender();}));
-  if(RS.listings) bindScBody(); else loadMyListings().then(()=>{if(location.hash==="#seller-center")scRender();});
+  if(RS.listings) bindScBody(); else loadMyListings().then(()=>{if(curRoute()==="seller-center")scRender();});
 }
 function bindScBody(){
   const m=document.getElementById("scMain");
@@ -1567,7 +1585,7 @@ function adListings(){
       <div class="slots" style="margin-top:12px">${(l.listing_files||[]).sort((a,b)=>Object.keys(SLOTNAME).indexOf(a.slot)-Object.keys(SLOTNAME).indexOf(b.slot)).map(f=>`<div class="slot"><span class="code">${f.slot}</span><div class="nm"><b>${SLOTNAME[f.slot]}</b><small>${esc(f.file_name)} · ${(f.size_bytes/1048576).toFixed(1)} MB</small></div><button type="button" class="btn sm ghost" data-open="${f.bucket}|${esc(f.path)}">Open</button></div>`).join("")}</div>
       ${decisionBox("listing",l.id,CHECKS_LISTING,sOk,sOk?"":"Approve the seller's shop first.")}</div>`;}).join(""):`<div class="empty">No listings waiting for review.</div>`}
     ${rest.length?`<div class="panel scroll-x"><h3>Decided</h3><table class="t"><thead><tr><th>Plan</th><th>Shop</th><th>Status</th><th>Note</th></tr></thead><tbody>
-      ${rest.map(l=>`<tr><td>${l.status==="live"?`<a class="lnk" href="#plan-${esc(l.slug)}">${esc(l.name)}</a>`:esc(l.name)}</td><td>${esc(l.sellers?.shop_name||"")}</td><td><span class="pill ${LSTAT[l.status][1]}">${LSTAT[l.status][0]}</span></td><td>${esc(l.admin_note||"")}</td></tr>`).join("")}</tbody></table></div>`:""}`;
+      ${rest.map(l=>`<tr><td>${l.status==="live"?`<a class="lnk" href="/plans/${esc(l.slug)}">${esc(l.name)}</a>`:esc(l.name)}</td><td>${esc(l.sellers?.shop_name||"")}</td><td><span class="pill ${LSTAT[l.status][1]}">${LSTAT[l.status][0]}</span></td><td>${esc(l.admin_note||"")}</td></tr>`).join("")}</tbody></table></div>`:""}`;
 }
 function adWaitlist(){
   const W=RA.waitlist;
@@ -1580,7 +1598,7 @@ function adPayouts(){return `<h2>Orders and payouts</h2><div class="empty">Order
 function bindAdmin(){
   bindAuthButtons();
   if(ME.profile?.role!=="admin") return;
-  if(!RA.sellers){loadAdmin().then(()=>{if(location.hash==="#admin")adRender();});return;}
+  if(!RA.sellers){loadAdmin().then(()=>{if(curRoute()==="admin")adRender();});return;}
   document.querySelectorAll("[data-ad]").forEach(b=>b.addEventListener("click",()=>{RA.tab=b.dataset.ad;adRender();window.scrollTo(0,0);}));
   document.querySelectorAll("[data-goad]").forEach(b=>b.addEventListener("click",()=>{RA.tab=b.dataset.goad;adRender();window.scrollTo(0,0);}));
   document.querySelectorAll("[data-chk]").forEach(c=>c.addEventListener("change",()=>{
@@ -1615,32 +1633,161 @@ function bindAdmin(){
 
 /* auth events: confirmations, password recovery, sign-in in another tab */
 sb?.auth.onAuthStateChange(ev=>{setTimeout(async()=>{
-  if(ev==="PASSWORD_RECOVERY"){await loadMe();location.hash="reset-password";return;}
+  if(ev==="PASSWORD_RECOVERY"){await loadMe();go("reset-password");return;}
   if(ev==="SIGNED_IN"||ev==="SIGNED_OUT"||ev==="USER_UPDATED"){
     const was=ME.user?.id;await loadMe();
-    if(was!==ME.user?.id){RS.listings=null;RA.sellers=null;if(["seller-center","admin","sign-in"].includes(location.hash.slice(1)))route();}
+    if(was!==ME.user?.id){RS.listings=null;RA.sellers=null;if(["seller-center","admin","sign-in"].includes(curRoute()))route();}
   }},0);});
 
 const STYLE_CHOICES=["Modern Tropical","Contemporary","Minimalist","Modern Filipino","Mediterranean"];
 
+/* ---------- analytics and Meta Pixel, only after the visitor agrees ---------- */
+const GA_ID="";      /* Google Analytics 4 measurement ID, e.g. G-XXXXXXXXXX */
+const PIXEL_ID="";   /* Meta Pixel ID, digits only */
+let CONSENT=null, TRACKERS=false;
+const getConsent=()=>{try{return localStorage.getItem("hd-consent");}catch(_){return null;}};
+const putConsent=v=>{try{localStorage.setItem("hd-consent",v);}catch(_){}};
+function loadTrackers(){
+  if(TRACKERS) return; TRACKERS=true;
+  if(GA_ID){
+    const g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(GA_ID);document.head.appendChild(g);
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};
+    gtag("js",new Date());gtag("config",GA_ID,{send_page_view:false});
+  }
+  if(PIXEL_ID){
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init",PIXEL_ID);
+  }
+}
+function showConsent(){
+  if(!GA_ID&&!PIXEL_ID) return;
+  document.getElementById("consentBar")?.remove();
+  const d=document.createElement("div");d.className="consent";d.id="consentBar";d.setAttribute("role","dialog");d.setAttribute("aria-label","Cookie choices");
+  d.innerHTML=`<div class="wrap"><p>We use cookies to understand how people use HouseDesign.ph and to measure our ads on Google and Facebook. Nothing is tracked unless you accept. <a href="/privacy">Privacy policy</a></p>
+    <div class="btns"><button type="button" class="btn sm ghost" data-consent="no">Decline</button><button type="button" class="btn sm" data-consent="yes">Accept</button></div></div>`;
+  document.body.appendChild(d);
+  d.querySelectorAll("[data-consent]").forEach(b=>b.addEventListener("click",()=>{
+    const v=b.dataset.consent;putConsent(v);d.remove();
+    if(v==="yes"){CONSENT="yes";loadTrackers();trackPage();}
+    else if(CONSENT==="yes"){CONSENT="no";location.reload();}
+    else CONSENT="no";
+  }));
+}
+function initConsent(){
+  CONSENT=getConsent();
+  if(CONSENT==="yes") loadTrackers(); else if(CONSENT!=="no") showConsent();
+  document.getElementById("cookieSettings")?.addEventListener("click",()=>{if(GA_ID||PIXEL_ID)showConsent();else toast("This site doesn't use tracking cookies yet.");});
+}
+const on=()=>CONSENT==="yes"&&TRACKERS;
+function trackPage(){
+  if(!on()) return;
+  if(GA_ID&&window.gtag) gtag("event","page_view",{page_location:location.href,page_path:location.pathname,page_title:document.title});
+  if(PIXEL_ID&&window.fbq) fbq("track","PageView");
+}
+function trackPlan(p){
+  if(!on()) return;
+  if(GA_ID&&window.gtag) gtag("event","view_item",{currency:"PHP",value:p.t1,items:[{item_id:p.slug,item_name:p.name,item_category:p.style,price:p.t1}]});
+  if(PIXEL_ID&&window.fbq) fbq("track","ViewContent",{content_ids:[p.slug],content_name:p.name,content_category:p.style,content_type:"product",value:p.t1,currency:"PHP"});
+}
+function track(ev,data){
+  if(!on()) return;
+  const ga={lead:"generate_lead",architect_lead:"generate_lead",sign_up:"sign_up",seller_application:"seller_application"}[ev]||ev;
+  const fb={lead:"Lead",architect_lead:"Lead",sign_up:"CompleteRegistration",seller_application:"SubmitApplication"}[ev];
+  if(GA_ID&&window.gtag) gtag("event",ga,data||{});
+  if(PIXEL_ID&&window.fbq&&fb) fbq("track",fb,data||{});
+}
+
+/* ---------- privacy policy ---------- */
+function viewPrivacy(){
+  return `<div class="page-head"><div class="wrap"><span class="eyebrow">Privacy policy</span><h1 style="margin-top:10px;font-size:clamp(2.2rem,4.5vw,3.4rem)">How we handle your information</h1>
+    <p>This policy explains what HouseDesign.ph collects, why, and your rights under the Data Privacy Act of 2012 (RA 10173). Last updated ${fmtD("2026-12-23T00:00:00+08:00")}.</p></div></div>
+  <section style="padding-top:32px"><div class="wrap prose">
+    <h2>Who we are</h2>
+    <p>HouseDesign.ph is an online marketplace for house plans. It is operated by Nieves Construction Services, a business registered with the DTI, based in Dasmariñas, Cavite.</p>
+    <h2>What we collect</h2>
+    <ul>
+      <li><b>Account details:</b> your name, email address and password (stored encrypted by our sign-in provider).</li>
+      <li><b>Seller details:</b> shop name, profession, PRC license number, town or city, portfolio link, and the names and PRC numbers of the professionals who sign your plans.</li>
+      <li><b>Listings and files:</b> plan PDFs and pictures you upload. Plan PDFs are kept private and are shown only to our team for review and, once checkout opens, to buyers who pay.</li>
+      <li><b>Waitlist sign-ups:</b> name, email, where you plan to build and lot size, or for architects, PRC number and portfolio link.</li>
+      <li><b>Usage data, only if you accept cookies:</b> pages visited, plans viewed, device and approximate location, collected through Google Analytics and the Meta Pixel.</li>
+    </ul>
+    <h2>Why we use it</h2>
+    <ul>
+      <li>To run your account, check seller licenses, review listings and, once checkout opens, deliver purchases and pay sellers.</li>
+      <li>To email you about your account, your listings or the launch you signed up for.</li>
+      <li>If you accept cookies: to see which pages and plans people use, and to measure and show our ads on Google, Facebook and Instagram.</li>
+    </ul>
+    <h2>Cookies and tracking</h2>
+    <p>Google Analytics and the Meta Pixel load only after you choose Accept on the cookie notice. You can change your choice anytime with Cookie settings at the bottom of every page. Signing in uses a small amount of storage in your browser to keep you signed in; this is needed for the site to work.</p>
+    <h2>Who we share it with</h2>
+    <ul>
+      <li><b>Supabase</b>, which hosts our database, sign-in and file storage (servers in Singapore).</li>
+      <li><b>GitHub Pages</b>, which hosts the website.</li>
+      <li><b>Google and Meta</b>, only for visitors who accept cookies.</li>
+      <li><b>PayMongo</b>, once checkout opens, to process payments and seller payouts.</li>
+      <li>Buyers see a seller's shop name, profession, PRC number and town. We never sell your information.</li>
+    </ul>
+    <h2>How long we keep it</h2>
+    <p>We keep account and seller records while your account is open, and records of sales as long as tax rules require. Waitlist sign-ups are kept until launch plus one year, unless you ask us to remove them sooner.</p>
+    <h2>Your rights</h2>
+    <p>You can ask to see, correct or delete your information, or object to how we use it, by emailing us. You can also file a complaint with the National Privacy Commission (privacy.gov.ph).</p>
+    <h2>Contact</h2>
+    <p>Email: <b>hello@housedesign.ph</b></p>
+  </div></section>`;
+}
+
 /* ---------- router ---------- */
+const ROUTES=["browse","how-it-works","sell","waitlist","seller-center","admin","sign-in","reset-password","privacy"];
+const PRIVATE_ROUTES=["seller-center","admin","sign-in","reset-password"];
+function curRoute(){
+  const p=location.pathname.replace(/\/+$/,"")||"/";
+  if(p==="/"||p==="/index.html") return "home";
+  const m=p.match(/^\/plans\/([a-z0-9-]+)$/i); if(m) return "plan-"+m[1].toLowerCase();
+  const k=p.slice(1); return ROUTES.includes(k)?k:"notfound";
+}
+function pathOf(k){return k==="home"?"/":k.startsWith("plan-")?"/plans/"+k.slice(5):"/"+k;}
+function go(k,replace){const p=pathOf(k);if(location.pathname!==p||location.hash)history[replace?"replaceState":"pushState"]({},"",p);route();window.scrollTo(0,0);}
+const SITE="https://housedesign.ph";
+const ROUTE_META={
+  home:["HouseDesign.ph | House Plans from PRC-Licensed Filipino Architects","Browse and buy complete house plans from PRC-licensed Filipino architects. Instant download after payment, or signed and sealed copies shipped by LBC."],
+  browse:["Browse House Plans by Lot Size | HouseDesign.ph","Find a house plan that fits your lot. Filter complete plan sets from PRC-licensed architects by lot width and depth, style, storeys and bedrooms."],
+  "how-it-works":["How Buying a House Plan Works | HouseDesign.ph","Preview every sheet, pay through PayMongo, and download your complete plan set right away, or order a signed and sealed copy delivered by LBC."],
+  sell:["Sell Your House Plans | HouseDesign.ph","PRC-licensed architects and civil engineers: open a shop, list complete plan sets, set your own prices and get paid every Monday."],
+  waitlist:["Join the Waitlist | HouseDesign.ph","Get a launch discount on your first house plan, or apply as one of the first 50 Pioneer Sellers."],
+  privacy:["Privacy Policy | HouseDesign.ph","How HouseDesign.ph collects, uses and protects your personal information under the Data Privacy Act of 2012 (RA 10173)."],
+  notfound:["Page not found | HouseDesign.ph","This page doesn't exist."]
+};
+function setMeta(title,desc,path,robots,image){
+  document.title=title;
+  const set=(sel,attr,val)=>{const el=document.head.querySelector(sel);if(el)el.setAttribute(attr,val);};
+  set('meta[name="description"]',"content",desc);
+  set('meta[property="og:title"]',"content",title);
+  set('meta[property="og:description"]',"content",desc);
+  set('meta[property="og:url"]',"content",SITE+path);
+  set('meta[property="og:image"]',"content",image||SITE+"/og-image.png");
+  set('link[rel="canonical"]',"href",SITE+path);
+  set('meta[name="robots"]',"content",robots||"index,follow");
+}
 function route(){
-  let h=(location.hash||"#home").slice(1);
-  if(/access_token=|error_description=|type=recovery|type=signup/.test(h)){
-    const em=new URLSearchParams(h).get("error_description"); if(em) setTimeout(()=>toast(em.replace(/\+/g," ")),0);
-    h="home";
+  let h=curRoute();
+  if(/access_token=|error_description=|type=recovery|type=signup/.test(location.hash)){
+    const em=new URLSearchParams(location.hash.slice(1)).get("error_description"); if(em) setTimeout(()=>toast(em.replace(/\+/g," ")),0);
   }
   let html,after=()=>{},nav=h;
   if(h.startsWith("plan-")){const p=PLANS.find(x=>"plan-"+x.slug===h);
-    if(p){html=viewPlan(p);after=()=>bindPlan(p);nav="browse";document.title=`${p.name} · HouseDesign.ph`;}
-    else if(!REAL_LOADED){html=loadingPage();nav="browse";}}
+    if(p){html=viewPlan(p);after=()=>{bindPlan(p);trackPlan(p);};nav="browse";
+      setMeta(`${p.name}: ${p.style} House Plan, ${p.fa} sqm | HouseDesign.ph`,`${p.storeys}-storey ${p.style.toLowerCase()} house plan, ${p.fa} sqm floor area, ${p.beds} bedrooms, for lots from ${p.lotW} × ${p.lotD} m. Complete plans from ${peso(p.t1)}.`,pathOf(h),p.real?"index,follow":"noindex,follow",p.real&&p.images&&p.images.R1);}
+    else if(!REAL_LOADED){html=loadingPage();nav="browse";}
+    else h="notfound";}
   if(!html){
-    nav={browse:"browse","how-it-works":"how-it-works",sell:"sell",waitlist:"waitlist","seller-center":"seller-center",admin:"admin","sign-in":"sign-in","reset-password":"reset-password"}[h]||"home";
-    html={home:viewHome,browse:viewBrowse,"how-it-works":viewHow,sell:viewSell,waitlist:viewWaitlist,"seller-center":viewSeller,admin:viewAdmin,"sign-in":viewSignIn,"reset-password":viewReset}[nav]();
-    after={home:bindHome,browse:bindBrowse,"how-it-works":()=>{},sell:bindForms,waitlist:bindForms,"seller-center":bindSeller,admin:bindAdmin,"sign-in":bindSignIn,"reset-password":bindReset}[nav];
-    document.title=nav==="home"?"HouseDesign.ph | House Plans from PRC-Licensed Filipino Architects":"HouseDesign.ph";
+    nav=h.startsWith("plan-")?"notfound":h;
+    html={home:viewHome,browse:viewBrowse,"how-it-works":viewHow,sell:viewSell,waitlist:viewWaitlist,"seller-center":viewSeller,admin:viewAdmin,"sign-in":viewSignIn,"reset-password":viewReset,privacy:viewPrivacy,notfound:()=>msgPage("Page not found","This page doesn't exist or was moved. <a href=\"/browse\">Browse house plans</a> instead.")}[nav]();
+    after={home:bindHome,browse:bindBrowse,"how-it-works":()=>{},sell:bindForms,waitlist:bindForms,"seller-center":bindSeller,admin:bindAdmin,"sign-in":bindSignIn,"reset-password":bindReset,privacy:()=>{},notfound:()=>{}}[nav];
+    const meta=ROUTE_META[nav]||["HouseDesign.ph","House plans from PRC-licensed Filipino architects."];
+    setMeta(meta[0],meta[1],pathOf(nav==="notfound"?"home":nav),PRIVATE_ROUTES.includes(nav)||nav==="notfound"?"noindex,nofollow":"index,follow");
   }
-  app.innerHTML=`<div class="fade">${html}</div>`; after();
+  app.innerHTML=`<div class="fade">${html}</div>`; after(); trackPage();
   document.querySelectorAll("[data-nav]").forEach(a=>a.toggleAttribute("aria-current",a.dataset.nav===nav)&&a.setAttribute("aria-current","page"));
   document.getElementById("mainNav").classList.remove("open"); document.getElementById("menuBtn").setAttribute("aria-expanded","false");
 }
@@ -1649,22 +1796,32 @@ function bindHome(){
   bindFeatured();
   document.getElementById("homeSearch").addEventListener("submit",e=>{e.preventDefault();state.studio="";
     state.style=document.getElementById("hs-style").value;state.lot=document.getElementById("hs-lot").value;state.storeys=document.getElementById("hs-storeys").value;
-    if(location.hash==="#browse") route(); else location.hash="browse";});
+    if(curRoute()==="browse") route(); else go("browse");});
 }
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-style],a[data-firewall],a[data-studio]");if(!a)return;
   Object.assign(state,{style:a.dataset.style||"",firewall:!!a.dataset.firewall,studio:a.dataset.studio||"",lot:"",storeys:"",beds:"",lotW:"",lotD:""});
-  if(a.getAttribute("href")===location.hash){e.preventDefault();route();window.scrollTo(0,0);}});
-window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0);});
+  if(a.getAttribute("href")===location.pathname){e.preventDefault();route();window.scrollTo(0,0);}});
+document.addEventListener("click",e=>{
+  if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+  const a=e.target.closest("a[href]"); if(!a||a.target||a.hasAttribute("download")) return;
+  const href=a.getAttribute("href"); if(!href.startsWith("/")||href.startsWith("//")) return;
+  e.preventDefault(); if(href!==location.pathname+location.search) history.pushState({},"",href); route(); window.scrollTo(0,0);
+});
+window.addEventListener("popstate",()=>route());
 document.getElementById("navSignOut").addEventListener("click",signOut);
 document.getElementById("menuBtn").addEventListener("click",e=>{const n=document.getElementById("mainNav");const o=n.classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",o);});
 (async()=>{
+  if(location.hash&&!/access_token|error_description|type=/.test(location.hash)){
+    const k=location.hash.slice(1); if(k==="home"||ROUTES.includes(k)||k.startsWith("plan-")) history.replaceState({},"",pathOf(k));
+  }
+  initConsent();
   route();
   await loadMe();
-  const h=location.hash.slice(1);
+  const h=curRoute();
   if(["seller-center","admin","sign-in","reset-password"].includes(h)) route();
   await loadLive();
-  const h2=location.hash.slice(1);
-  if(REAL_LOADED&&(h2===""||h2==="home"||h2==="browse"||h2.startsWith("plan-"))) route();
+  const h2=curRoute();
+  if(REAL_LOADED&&(h2==="home"||h2==="browse"||h2==="notfound"||h2.startsWith("plan-"))) route();
 })();
 </script>
 
