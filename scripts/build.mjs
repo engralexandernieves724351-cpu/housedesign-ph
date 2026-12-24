@@ -61,7 +61,7 @@ const ROUTES = {
   waitlist: ["Join the Waitlist | HouseDesign.ph", "Get a launch discount on your first house plan, or apply as one of the first 50 Pioneer Sellers."],
   privacy: ["Privacy Policy | HouseDesign.ph", "How HouseDesign.ph collects, uses and protects your personal information under the Data Privacy Act of 2012 (RA 10173)."],
 };
-const PRIVATE = { "seller-center": "Seller Center | HouseDesign.ph", admin: "Admin | HouseDesign.ph", "sign-in": "Sign in | HouseDesign.ph", "reset-password": "Reset password | HouseDesign.ph" };
+const PRIVATE = { "seller-center": "Seller Center | HouseDesign.ph", admin: "Admin | HouseDesign.ph", "sign-in": "Sign in | HouseDesign.ph", "reset-password": "Reset password | HouseDesign.ph", checkout: "Checkout | HouseDesign.ph", orders: "My orders | HouseDesign.ph" };
 
 const listings = await liveListings();
 if (existsSync(OUT)) rmSync(OUT, { recursive: true });
@@ -122,6 +122,6 @@ for (const l of listings) {
 write("404.html", page({ title: "HouseDesign.ph", desc: "House plans from PRC-licensed Filipino architects.", path: "/", robots: "noindex,follow" }));
 
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join("\n")}\n</urlset>\n`);
-write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /seller-center\nDisallow: /sign-in\nDisallow: /reset-password\n\nSitemap: ${SITE}/sitemap.xml\n`);
+write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /seller-center\nDisallow: /sign-in\nDisallow: /reset-password\nDisallow: /checkout\nDisallow: /orders\n\nSitemap: ${SITE}/sitemap.xml\n`);
 for (const a of ASSETS) if (existsSync(a)) copyFileSync(a, join(OUT, a));
 console.log(`Built ${listings.length} plan page(s), ${urls.length} sitemap URL(s).`);

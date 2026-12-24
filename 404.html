@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>HouseDesign.ph | House Plans from PRC-Licensed Filipino Architects</title>
-<meta name="description" content="Browse and buy complete house plans from PRC-licensed Filipino architects. Instant download after payment, or signed and sealed copies shipped by LBC.">
+<meta name="description" content="Browse and buy complete house plans from PRC-licensed Filipino architects. Pay by GCash and download once your payment is confirmed, or order signed and sealed copies shipped by LBC.">
 <meta name="keywords" content="modern house design Philippines, permit ready house plans PH, Filipino bungalow floor plan, firewall house design 100sqm, buy architectural blueprints Philippines">
 <meta property="og:title" content="HouseDesign.ph">
 <meta property="og:description" content="The online marketplace for Filipino house plans, sold by PRC-licensed architects.">
@@ -92,6 +92,24 @@ nav.main{align-items:flex-end}
 .dd-panel a,.dd-panel .navbtn{display:block;width:100%;padding:9px 12px;border-radius:calc(var(--r) - 2px);border-bottom:0!important;color:var(--ink-2);text-decoration:none;font-size:.86rem}
 .dd-panel a:hover,.dd-panel .navbtn:hover,.dd-panel a[aria-current="page"]{background:var(--bg);color:var(--ink)}
 .dd-panel [hidden]{display:none!important}
+/* checkout + orders */
+.ck{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:start;padding-block:40px 72px}
+.ck-h{margin-top:8px;font-size:clamp(1.9rem,3.6vw,2.6rem)}
+.ck .panel{margin-top:18px}
+.ck-sum{position:sticky;top:110px}
+.ck-sum .pic{aspect-ratio:400/260;position:relative;overflow:hidden;border-radius:calc(var(--r) - 2px);background:var(--line);margin-bottom:14px}
+.ck-sum .pic img.render{position:absolute;inset:0}
+.ck-sum .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line-2);margin-top:12px;padding-top:12px;font-size:1.05rem}
+.ck-sum .tot b{font-size:1.4rem}
+.ck-sum ul{margin:10px 0 0;padding-left:18px;color:var(--ink-2);font-size:.88rem;display:grid;gap:4px}
+.pay{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start}
+.pay .qr img{width:220px;max-width:100%;height:auto;display:block;border:1px solid var(--line-2);border-radius:calc(var(--r) - 2px);background:#fff}
+.pay-steps{margin:14px 0 0;padding-left:20px;display:grid;gap:6px;font-size:.92rem}
+.ord-head{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}
+.ord-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 18px;margin-top:12px;font-size:.88rem}
+.ord-grid span{display:block;color:var(--ink-2);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.proof{max-width:100%;max-height:420px;border:1px solid var(--line-2);border-radius:var(--r);display:block;margin-top:10px}
+@media (max-width:860px){.ck{grid-template-columns:1fr}.ck-sum{position:static;order:-1}.pay{grid-template-columns:1fr}}
 nav.main a,.navbtn,.hdr-cta{white-space:nowrap}
 .logo{display:inline-flex;align-items:stretch;border:1.5px solid currentColor;color:var(--ink);text-decoration:none;white-space:nowrap;flex:none}
 .lg-cell{background:#B5945B;display:grid;place-items:center;padding:4px 7px;border-right:1.5px solid currentColor}
@@ -452,7 +470,7 @@ table.t td .sub{display:block;font-size:.78rem;color:var(--ink-2)}
 <body>
 
 
-<div class="strip"><div class="wrap"><b>Opening soon.</b><span>Listings marked Sample are examples. Checkout opens soon, so join the waitlist to be first.</span></div></div>
+<div class="strip"><div class="wrap"><b>Now open.</b><span>Pay by GCash for verified plans. Plans marked Sample are examples only.</span></div></div>
 
 <header class="top">
   <div class="wrap" style="position:relative">
@@ -467,6 +485,7 @@ table.t td .sub{display:block;font-size:.78rem;color:var(--ink-2)}
           <a href="/how-it-works" data-nav="how-it-works">How it works</a>
           <a href="/sell" data-nav="sell">Sell your plans</a>
           <a href="/waitlist" data-nav="waitlist">Join the waitlist</a>
+          <a href="/orders" data-nav="orders" id="navOrders" hidden>My orders</a>
           <a href="/seller-center" data-nav="seller-center">Seller Center</a>
           <a href="/admin" data-nav="admin" id="navAdmin" hidden>Admin</a>
           <a href="/sign-in" data-nav="sign-in" id="navSignIn">Sign in</a>
@@ -506,7 +525,7 @@ table.t td .sub{display:block;font-size:.78rem;color:var(--ink-2)}
   </div>
   <div class="wrap legal">
     <p><b>LEGAL NOTICE</b><br>House Design Hub Philippines is an online marketplace and does not itself provide architectural or engineering services. Each plan is the work and responsibility of the licensed seller who lists it. Soil, wind and seismic conditions vary by site. The buyer should have the plans reviewed for their lot and local rules under the National Building Code (PD 1096) before construction. Each purchase allows the buyer to build one house from the plans; copying or reselling the files is not allowed.</p>
-    <p style="margin-top:10px">© 2026 HouseDesign.ph · Payments processed by PayMongo.</p>
+    <p style="margin-top:10px">© 2026 HouseDesign.ph · Payments by GCash.</p>
   </div>
 </footer>
 
@@ -752,7 +771,7 @@ function viewHome(){
     <div>
       <span class="eyebrow">The online marketplace for Filipino house plans</span>
       <h1 style="margin-top:14px">Complete house plans, <em>ready the day you buy.</em></h1>
-      <p class="lede">Buy architectural, structural, electrical and plumbing plans from PRC-licensed Filipino architects. Download the full set the moment payment succeeds, or order a signed and sealed copy delivered by LBC.</p>
+      <p class="lede">Buy architectural, structural, electrical and plumbing plans from PRC-licensed Filipino architects. Pay by GCash and download the full set once your payment is confirmed, or order a signed and sealed copy delivered by LBC.</p>
       <form class="search" id="homeSearch">
         <label><span>Style</span><select id="hs-style"><option value="">Any style</option>${STYLES.map(s=>`<option>${esc(s)}</option>`).join("")}</select></label>
         <label><span>Lot size</span><select id="hs-lot"><option value="">Any lot</option><option value="u100">Under 100 sqm</option><option value="100-150">100–150 sqm</option><option value="150-250">150–250 sqm</option><option value="250">250 sqm and up</option></select></label>
@@ -768,8 +787,8 @@ function viewHome(){
 
   <div class="trust"><div class="wrap">
     <div class="item">${ico.badge}<div><b>PRC-licensed architects only</b><p>Every shop is checked against the seller's PRC license before it opens.</p></div></div>
-    <div class="item">${ico.lock}<div><b>Safe payment through PayMongo</b><p>Pay with GCash, Maya or your bank. Money never goes to a personal account.</p></div></div>
-    <div class="item">${ico.down}<div><b>Instant download</b><p>Complete plan sets unlock the moment your payment succeeds.</p></div></div>
+    <div class="item">${ico.lock}<div><b>Pay by GCash</b><p>Scan our QR code and upload your receipt. Files unlock only after we confirm your payment.</p></div></div>
+    <div class="item">${ico.down}<div><b>Download from My orders</b><p>Complete plan sets unlock as soon as your payment is confirmed.</p></div></div>
   </div></div>
 
   <section class="featured" id="featured" aria-labelledby="featTitle">${featuredHTML()}</section>
@@ -778,8 +797,8 @@ function viewHome(){
     <div class="section-head"><div><span class="eyebrow">How buying works</span><h2 style="margin-top:8px">Check it, pay for it, download it.</h2></div></div>
     <div class="steps">
       <div class="step"><div class="n">1</div><b>Check the preview</b><p>See every sheet of the set, watermarked, before you pay. Ask the architect questions in chat.</p></div>
-      <div class="step"><div class="n">2</div><b>Pay through PayMongo</b><p>GCash, Maya, cards or bank transfer. A failed payment unlocks nothing.</p></div>
-      <div class="step"><div class="n">3</div><b>Download right away</b><p>Each discipline comes as its own PDF, stamped with your name and order number.</p></div>
+      <div class="step"><div class="n">2</div><b>Pay by GCash</b><p>Scan the QR code, then upload your receipt screenshot and reference number.</p></div>
+      <div class="step"><div class="n">3</div><b>Download from My orders</b><p>Each discipline comes as its own PDF, ready once your payment is confirmed.</p></div>
       <div class="step"><div class="n">4</div><b>Sealed copy by LBC</b><p>For Signed &amp; Sealed orders, fill in your lot details and the architect ships the sealed set.</p></div>
     </div>
   </div></section>
@@ -947,15 +966,15 @@ function viewPlan(p){
       ${p.real&&p.desc?`<p style="white-space:pre-line">${esc(p.desc)}</p>`:""}
       <fieldset class="tiers"><legend class="eyebrow" style="margin-bottom:8px">Choose a package</legend>
         <label class="tier"><input type="radio" name="tier" value="1" checked><b>Complete Plans</b><span class="p">${peso(p.t1)}</span>
-          <p>Architectural, structural (with computations), electrical, and plumbing and sanitary plans as separate PDFs, plus full-resolution renders. Instant download after payment.</p></label>
-        <label class="tier"><input type="radio" name="tier" value="2"><b>Signed &amp; Sealed<span class="tag">LBC included</span></b><span class="p">${peso(p.t2)}</span>
-          <p>Everything in Complete Plans, plus a signed and sealed hard copy for your lot. You give your name, lot address and lot size after checkout.</p></label>
+          <p>Architectural, structural (with computations), electrical, and plumbing and sanitary plans as separate PDFs, plus full-resolution renders. Download once your payment is confirmed.</p></label>
+        ${p.t2?`<label class="tier"><input type="radio" name="tier" value="2"><b>Signed &amp; Sealed<span class="tag">LBC included</span></b><span class="p">${peso(p.t2)}</span>
+          <p>Everything in Complete Plans, plus a signed and sealed hard copy for your lot. You give the lot owner's name, lot location and delivery address at checkout.</p></label>`:""}
       </fieldset>
       <div class="actions">
-        <a class="btn" href="/waitlist" id="buyBtn">Join the waitlist to buy</a>
+        ${p.real?`<button type="button" class="btn" id="buyBtn">Buy with GCash</button>`:`<a class="btn" href="/waitlist" id="buyBtn">Sample plan: join the waitlist</a>`}
         <a class="btn ghost" href="/waitlist">Ask the architect (opens at launch)</a>
       </div>
-      <p class="note" id="tierNote">Checkout opens at launch. Pay with GCash, Maya, cards or bank transfer through PayMongo.</p>
+      <p class="note" id="tierNote">${p.real?"Pay by GCash. Your files unlock in My orders once we confirm your payment, usually within a few hours.":"This is a sample plan to show how listings look. It can't be bought."}</p>
     </div>
   </div>`;
 }
@@ -967,19 +986,21 @@ function bindPlan(p){
   document.querySelectorAll("[role=tab]").forEach(t=>t.addEventListener("click",()=>{
     document.querySelectorAll("[role=tab]").forEach(x=>x.setAttribute("aria-selected",x===t));
     document.querySelectorAll("[data-panel]").forEach(pn=>pn.hidden=pn.dataset.panel!==t.dataset.tab);}));
+  if(!p.real) return;
   document.querySelectorAll("input[name=tier]").forEach(r=>r.addEventListener("change",()=>{
     document.getElementById("tierNote").textContent=r.value==="2"
-      ?"Signed & Sealed: your digital files unlock right away; the sealed copy ships by LBC once the architect seals it. Checkout opens at launch."
-      :"Checkout opens at launch. Pay with GCash, Maya, cards or bank transfer through PayMongo.";}));
+      ?"Pay by GCash. Your digital files unlock once we confirm your payment; the sealed copy ships by LBC after the architect seals it."
+      :"Pay by GCash. Your files unlock in My orders once we confirm your payment, usually within a few hours.";}));
+  document.getElementById("buyBtn")?.addEventListener("click",()=>{const v=document.querySelector("input[name=tier]:checked")?.value;startCheckout(p,v==="2"?"sealed":"complete");});
 }
 
 function viewHow(){
   return `<div class="page-head"><div class="wrap"><span class="eyebrow">How it works</span><h1 style="margin-top:10px;font-size:clamp(2.2rem,4.5vw,3.4rem)">What happens when you buy a plan</h1>
-    <p>You see the full set before paying, and you get it the moment payment succeeds. Your money goes through PayMongo, never to a personal account.</p></div></div>
+    <p>You see the full set before paying, and you can download it as soon as your GCash payment is confirmed.</p></div></div>
   <section><div class="wrap">
     <div class="steps">
       <div class="step"><div class="n">1</div><b>Browse and preview</b><p>Filter by lot size, then check the watermarked preview of every sheet.</p></div>
-      <div class="step"><div class="n">2</div><b>Pay</b><p>Pay through PayMongo with GCash, Maya, cards or bank transfer.</p></div>
+      <div class="step"><div class="n">2</div><b>Pay</b><p>Pay by GCash: scan the QR code, then upload your receipt.</p></div>
       <div class="step"><div class="n">3</div><b>Download</b><p>Every discipline unlocks as its own PDF in your dashboard. Links can be re-issued anytime.</p></div>
       <div class="step"><div class="n">4</div><b>Sealed copy</b><p>Signed &amp; Sealed orders: fill in the sealing form, and the architect ships by LBC.</p></div>
     </div>
@@ -988,7 +1009,7 @@ function viewHow(){
     <div><h2 style="font-size:2rem">The two packages</h2>
       <div class="scroll-x" style="margin-top:18px"><table class="t"><thead><tr><th></th><th>Complete Plans</th><th>Signed &amp; Sealed</th></tr></thead><tbody>
         <tr><td class="muted">Plan set</td><td>Arch, Struct, Elec, Plumbing PDFs</td><td>Same, plus sealed hard copy</td></tr>
-        <tr><td class="muted">Delivery</td><td>Instant download</td><td>Instant download, sealed copy by LBC</td></tr>
+        <tr><td class="muted">Delivery</td><td>Download after payment is confirmed</td><td>Download after payment is confirmed, sealed copy by LBC</td></tr>
         <tr><td class="muted">You provide</td><td>Nothing</td><td>Owner name, lot address, lot size</td></tr>
         <tr><td class="muted">Shipping</td><td>None</td><td>Included in the price</td></tr>
       </tbody></table></div>
@@ -1017,7 +1038,7 @@ function viewSell(){
         <li>${ico.check}<span>An exterior perspective, and ideally interior renders of the living and dining area, kitchen and a bedroom. Listings with at least 2 interior renders get an Interiors badge and show first.</span></li>
         <li>${ico.check}<span>For Signed &amp; Sealed, the engineers who seal the structural, electrical and plumbing sheets, with their PRC numbers.</span></li>
         <li>${ico.check}<span>A declaration on every upload: your original design, or a client-owned design with the client's permission.</span></li>
-        <li>${ico.check}<span>Your bank details for payouts, verified by PayMongo.</span></li>
+        <li>${ico.check}<span>Your GCash or bank account for payouts.</span></li>
       </ul>
       <p style="margin-top:18px"><a class="btn ghost" href="/seller-center">Open the Seller Center</a></p>
       <h2 style="font-size:2rem;margin-top:40px">When you get paid</h2>
@@ -1102,9 +1123,9 @@ async function loadMe(){
 }
 function renderAcct(){
   const si=document.getElementById("navSignIn"),so=document.getElementById("navSignOut"),ad=document.getElementById("navAdmin");
-  if(si) si.hidden=!!ME.user; if(so) so.hidden=!ME.user; if(ad) ad.hidden=ME.profile?.role!=="admin";
+  if(si) si.hidden=!!ME.user; if(so) so.hidden=!ME.user; const no=document.getElementById("navOrders"); if(no) no.hidden=!ME.user; if(ad) ad.hidden=ME.profile?.role!=="admin";
 }
-async function signOut(){await sb?.auth.signOut();RS.listings=null;RS.draft=null;RA.sellers=null;await loadMe();go("home");}
+async function signOut(){await sb?.auth.signOut();RS.listings=null;RS.orders=null;RS.draft=null;RA.sellers=null;RO.orders=null;CK.order=null;CK.orderId=null;CK.pending=false;ckSave();await loadMe();go("home");}
 
 /* live listings from approved shops */
 async function loadLive(){
@@ -1144,12 +1165,12 @@ function authErr(e){const m=(e.message||"").toLowerCase();
   return "That didn't work: "+e.message;}
 function viewSignIn(){
   if(ME.user) return `<section><div class="wrap" style="max-width:560px"><div class="panel"><h2>You're signed in</h2><p class="note" style="margin-top:6px">Signed in as ${esc(ME.user.email)}.</p>
-    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><a class="btn" href="/seller-center">Go to Seller Center</a><button class="btn ghost" type="button" data-signout>Sign out</button></div></div></div></section>`;
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">${CK.pending&&CK.slug?`<a class="btn" href="/checkout">Continue to checkout</a>`:""}<a class="btn ${CK.pending&&CK.slug?"ghost":""}" href="/orders">My orders</a><a class="btn ghost" href="/seller-center">Seller Center</a><button class="btn ghost" type="button" data-signout>Sign out</button></div></div></div></section>`;
   const m=AUTH_MODE;
   return `<section><div class="wrap" style="max-width:560px">
     <span class="eyebrow">${m==="up"?"Create an account":m==="forgot"?"Reset your password":"Sign in"}</span>
     <h1 style="margin-top:10px;font-size:clamp(2rem,4vw,2.8rem)">${m==="up"?"Join HouseDesign.ph":m==="forgot"?"Forgot your password?":"Welcome back"}</h1>
-    ${m==="up"?`<p class="muted" style="margin-top:10px">Architects and civil engineers: create your account first, then apply for a shop with your PRC license.</p>`:""}
+    ${m==="up"?`<p class="muted" style="margin-top:10px">${CK.pending&&CK.slug?"Create a free account to buy this plan. Your files and receipts stay in My orders.":"Buyers: create an account to buy plans. Architects and civil engineers: create your account first, then apply for a shop with your PRC license."}</p>`:""}
     <form class="join" id="authForm" novalidate style="margin-top:20px">
       ${m==="up"?`<label class="field"><span>Full name</span><input type="text" id="au-name" autocomplete="name" required></label>`:""}
       <label class="field"><span>Email</span><input type="email" id="au-email" autocomplete="email" required></label>
@@ -1188,7 +1209,7 @@ function bindSignIn(){
     if(AUTH_MODE==="forgot") return say("Check your email for a link to set a new password.",true);
     if(AUTH_MODE==="up") track("sign_up");
     if(AUTH_MODE==="up"&&!res.data.session) return say("Almost done. Check your email and tap the confirmation link to activate your account.",true);
-    await loadMe();const to=returnTo||"seller-center";returnTo="";go(to);
+    await loadMe();const to=returnTo||(CK.pending&&CK.slug?"checkout":"seller-center");returnTo="";go(to);
   });
 }
 function viewReset(){
@@ -1236,11 +1257,142 @@ const DISC=[
 const PLAN_SLOTS=["A","S","E","P","M","O"], IMG_SLOTS=["R1","R2","R3","R4","R5","FP"];
 const WIZ=["Plan details","Packages","Plan files","Declaration"];
 const LSTAT={draft:["Draft",""],review:["In review","wait"],live:["Live","ok"],changes:["Needs changes","bad"],rejected:["Not approved","bad"]};
-const RS={tab:"overview",step:0,draft:null,err:"",listings:null,busy:"",del:null};
+/* ---------- checkout: manual GCash ---------- */
+const CK={slug:"",tier:"complete",order:null,orderId:null,pending:false,err:"",busy:""};
+const RO={orders:null,files:{}};
+let PAYCFG=null;
+function ckSave(){try{localStorage.setItem("hd-ck",JSON.stringify({slug:CK.slug,tier:CK.tier,order:CK.orderId,pending:CK.pending}));}catch(_){}}
+try{const v=JSON.parse(localStorage.getItem("hd-ck")||"null");if(v){CK.slug=v.slug||"";CK.tier=v.tier==="sealed"?"sealed":"complete";CK.orderId=v.order||null;CK.pending=!!v.pending;}}catch(_){}
+async function loadPayCfg(){if(PAYCFG)return PAYCFG;const {data}=await sb.from("site_settings").select("value").eq("key","gcash").maybeSingle();PAYCFG=data?.value||{};return PAYCFG;}
+const qrURL=p=>p?sb.storage.from("site-assets").getPublicUrl(p).data.publicUrl:"";
+const OSTAT={awaiting_payment:["Waiting for payment","wait"],submitted:["Checking payment","wait"],paid:["Paid","ok"],rejected:["Payment not confirmed","bad"],shipped:["Shipped by LBC","ok"],cancelled:["Cancelled","bad"]};
+function startCheckout(p,tier){Object.assign(CK,{slug:p.slug,tier,order:null,orderId:null,pending:true,err:"",busy:""});ckSave();
+  if(!ME.user){AUTH_MODE="up";returnTo="checkout";go("sign-in");return;} go("checkout");}
+function ckSummary(name,sealed,amount,p){
+  return `<aside class="panel ck-sum">${p&&p.images&&p.images.R1?`<div class="pic"><img class="render" ${imgSet(p,"R1","400px")} alt="Exterior of ${esc(name)}"></div>`:""}
+    <span class="eyebrow">Your order</span><h3 style="margin:6px 0 0">${esc(name)}</h3>
+    <p class="note">${sealed?"Signed &amp; Sealed, LBC included":"Complete Plans"}</p>
+    <ul><li>Architectural, structural, electrical and plumbing PDFs</li><li>Full-resolution renders</li>${sealed?"<li>Signed and sealed hard copy shipped by LBC</li>":""}<li>Files unlock in My orders once payment is confirmed</li></ul>
+    <div class="tot"><span>Total</span><b class="num">${peso(amount)}</b></div></aside>`;}
+function viewCheckout(){
+  if(!sb) return msgPage("Checkout is unavailable","We can't reach the server right now. Try again in a few minutes.");
+  if(!ME.ready||!REAL_LOADED) return loadingPage();
+  if(!ME.user) return signInPrompt("Checkout","Create an account or sign in to buy this plan","checkout");
+  if(!PAYCFG||(CK.orderId&&!CK.order)) return loadingPage();
+  if(CK.order) return ckPay();
+  const p=PLANS.find(x=>x.real&&x.slug===CK.slug);
+  if(!p) return msgPage("Choose a plan first",`Open a plan and pick a package to start checkout. <a class="lnk" href="/browse">Browse plans</a>`);
+  const sealed=CK.tier==="sealed"&&p.t2>0, price=sealed?p.t2:p.t1;
+  return `<section><div class="wrap ck"><div><span class="eyebrow">Checkout · Step 1 of 2</span><h1 class="ck-h">Your details</h1>
+    <form class="panel" id="ckForm" novalidate><div class="fgrid">
+      <label class="field"><span>Full name</span><input type="text" id="ck-name" autocomplete="name" maxlength="120" value="${esc(ME.profile?.full_name||"")}" required></label>
+      <label class="field"><span>Mobile number</span><input type="tel" id="ck-mobile" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="09XX XXX XXXX" required></label>
+      <label class="field full"><span>Email</span><input type="email" id="ck-email" autocomplete="email" value="${esc(ME.user.email||"")}" required></label>
+      ${sealed?`<label class="field full"><span>LBC delivery address</span><textarea id="ck-addr" maxlength="400" placeholder="House no., street, barangay, city, province, ZIP" required></textarea></label>
+      <label class="field"><span>Lot owner's full name</span><input type="text" id="ck-owner" maxlength="120" placeholder="As it will appear on the permit"></label>
+      <label class="field"><span>Lot location</span><input type="text" id="ck-lot" maxlength="200" placeholder="Barangay, city, province"></label>`:""}
+      <label class="field full"><span>Note to the architect (optional)</span><input type="text" id="ck-note" maxlength="300"></label></div>
+      <p class="err-msg" role="alert">${esc(CK.err)}</p>
+      <button class="btn" type="submit" ${CK.busy?"disabled":""}>${CK.busy?esc(CK.busy):"Continue to GCash payment"}</button></form></div>
+    ${ckSummary(p.name,sealed,price,p)}</div></section>`;}
+function ckPay(){
+  const o=CK.order,c=PAYCFG||{},ready=!!(c.number||c.qr_path),p=PLANS.find(x=>x.id===o.listing_id);
+  if(["paid","shipped"].includes(o.status)) return msgPage("This order is paid",`Your files are ready in <a class="lnk" href="/orders">My orders</a>.`);
+  return `<section><div class="wrap ck"><div><span class="eyebrow">Checkout · Step 2 of 2 · Order ${esc(o.order_no)}</span><h1 class="ck-h">Pay by GCash</h1>
+    ${o.status==="rejected"?`<p class="formcard" style="color:var(--err)">We couldn't confirm your last payment${o.admin_note?`: ${esc(o.admin_note)}`:""}. Check the details and send them again.</p>`:""}
+    ${o.status==="submitted"?`<p class="formcard">We received your payment details and are checking them. Fix them below only if you made a mistake.</p>`:""}
+    <div class="panel">${ready?`<div class="pay">${c.qr_path?`<div class="qr"><img src="${esc(qrURL(c.qr_path))}" alt="GCash QR code for ${esc(c.account_name||"")}"></div>`:""}
+      <div><dl class="spec"><dt>Amount</dt><dd><b class="num" style="font-size:1.25rem">${peso(o.amount)}</b></dd><dt>GCash name</dt><dd>${esc(c.account_name||"")}</dd>
+      ${c.number?`<dt>GCash number</dt><dd><span class="num">${esc(c.number)}</span> <button type="button" class="lnk" id="copyNum">Copy</button></dd>`:""}<dt>Message</dt><dd class="num">${esc(o.order_no)}</dd></dl>
+      <ol class="pay-steps"><li>Open GCash and ${c.qr_path?"scan the QR code":"send money"}${c.qr_path&&c.number?" or send to the number above":""}.</li><li>Send exactly <b>${peso(o.amount)}</b> and type <b>${esc(o.order_no)}</b> in the message.</li><li>Enter the reference number and upload your receipt screenshot below.</li></ol></div></div>`
+      :`<p class="note">GCash payment details are being set up. Please check back soon, or message us.</p>`}</div>
+    <form class="panel" id="payForm" novalidate>
+      <label class="field"><span>GCash reference number</span><input type="text" id="pay-ref" inputmode="numeric" maxlength="20" value="${esc(o.pay_ref||"")}" placeholder="Ref No. on your GCash receipt"></label>
+      <label class="field" style="margin-top:12px"><span>Receipt screenshot</span><input type="file" id="pay-file" accept="image/jpeg,image/png,image/webp"></label>
+      ${o.pay_proof_path?`<p class="hint">A screenshot is already attached. Choose a new one only to replace it.</p>`:""}
+      <p class="err-msg" role="alert">${esc(CK.err)}</p>
+      <button class="btn" type="submit" ${(!ready||CK.busy)?"disabled":""}>${CK.busy?esc(CK.busy):"Submit payment"}</button>
+      <p class="hint" style="margin-top:10px">Your files unlock in My orders once we confirm your payment, usually within a few hours.</p></form></div>
+    ${ckSummary(o.listings?.name||p?.name||"",o.tier==="sealed",o.amount,p)}</div></section>`;}
+async function bindCheckout(){
+  bindAuthButtons();
+  if(!ME.user||!sb||!REAL_LOADED) return;
+  if(!PAYCFG){await loadPayCfg();if(curRoute()==="checkout")route();return;}
+  if(CK.orderId&&!CK.order){const {data}=await sb.from("orders").select("*,listings(name,slug)").eq("id",CK.orderId).maybeSingle();
+    if(data) CK.order=data; else {CK.orderId=null;ckSave();} if(curRoute()==="checkout")route();return;}
+  const v=id=>document.getElementById(id)?.value.trim()||"";
+  document.getElementById("ckForm")?.addEventListener("submit",async e=>{e.preventDefault();
+    const p=PLANS.find(x=>x.real&&x.slug===CK.slug),sealed=CK.tier==="sealed"&&p.t2>0;
+    const d={buyer_name:v("ck-name"),buyer_mobile:v("ck-mobile"),buyer_email:v("ck-email").toLowerCase(),ship_address:sealed?v("ck-addr"):null,lot_owner:sealed?v("ck-owner")||null:null,lot_location:sealed?v("ck-lot")||null:null,buyer_note:v("ck-note")||null};
+    const bad=d.buyer_name.length<2?"Enter your full name.":!/^(\+?63|0)9\d{9}$/.test(d.buyer_mobile.replace(/[\s-]/g,""))?"Enter a mobile number like 0917 123 4567.":!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.buyer_email)?"Enter a valid email address.":sealed&&d.ship_address.length<10?"Enter the full LBC delivery address.":"";
+    if(bad){CK.err=bad;route();return;}
+    CK.err="";CK.busy="Creating your order…";route();
+    const {data,error}=await sb.from("orders").insert({...d,buyer_id:ME.user.id,listing_id:p.id,tier:sealed?"sealed":"complete"}).select("*,listings(name,slug)").single();
+    CK.busy="";
+    if(error){CK.err="Your order didn't go through: "+error.message;route();return;}
+    CK.order=data;CK.orderId=data.id;CK.pending=false;ckSave();RO.orders=null;
+    try{if(window.gtag)gtag("event","begin_checkout",{currency:"PHP",value:data.amount,items:[{item_id:p.slug,item_name:p.name}]});if(window.fbq)fbq("track","InitiateCheckout",{currency:"PHP",value:data.amount,content_ids:[p.slug]});}catch(_){}
+    route();window.scrollTo(0,0);});
+  document.getElementById("copyNum")?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText((PAYCFG.number||"").replace(/\s/g,""));toast("GCash number copied.");}catch(_){toast("Copy didn't work. Type the number instead.");}});
+  document.getElementById("payForm")?.addEventListener("submit",async e=>{e.preventDefault();
+    const o=CK.order,ref=v("pay-ref").replace(/\s/g,""),f=document.getElementById("pay-file").files[0];
+    if(!/^\d{8,20}$/.test(ref)){CK.err="Enter the reference number from your GCash receipt, digits only.";route();return;}
+    if(!f&&!o.pay_proof_path){CK.err="Upload your GCash receipt screenshot.";route();return;}
+    if(f&&f.size>10*1024*1024){CK.err="Use a screenshot under 10 MB.";route();return;}
+    CK.err="";CK.busy="Sending…";route();
+    let path=o.pay_proof_path;
+    if(f){const ext=(f.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,4)||"jpg";path=`${ME.user.id}/${o.id}-${Date.now()}.${ext}`;
+      const {error:ue}=await sb.storage.from("payment-proofs").upload(path,f,{contentType:f.type||"image/jpeg"});
+      if(ue){CK.busy="";CK.err="The screenshot didn't upload: "+ue.message;route();return;}}
+    const {data,error}=await sb.from("orders").update({pay_ref:ref,pay_proof_path:path}).eq("id",o.id).select("*,listings(name,slug)").single();
+    CK.busy="";
+    if(error||data.status!=="submitted"){CK.err="That didn't save. "+(error?.message||"Try again.");route();return;}
+    Object.assign(CK,{order:null,orderId:null,pending:false,slug:"",err:""});ckSave();RO.orders=null;
+    go("orders");toast("Payment sent. We'll confirm it soon, and your files will unlock here.");});
+}
+async function loadOrders(){
+  const {data}=await sb.from("orders").select("*,listings(name,slug)").eq("buyer_id",ME.user.id).order("created_at",{ascending:false});
+  RO.orders=data||[];RO.files={};
+  const ids=[...new Set(RO.orders.filter(o=>["paid","shipped"].includes(o.status)).map(o=>o.listing_id))];
+  if(ids.length){const {data:f}=await sb.from("listing_files").select("listing_id,slot,kind,path,file_name").in("listing_id",ids);
+    const ord=Object.keys(SLOTNAME);(f||[]).sort((a,b)=>ord.indexOf(a.slot)-ord.indexOf(b.slot)).forEach(x=>(RO.files[x.listing_id]=RO.files[x.listing_id]||[]).push(x));}
+}
+function viewOrders(){
+  if(!sb) return msgPage("My orders is unavailable","We can't reach the server right now.");
+  if(!ME.ready) return loadingPage();
+  if(!ME.user) return signInPrompt("My orders","Sign in to see your orders and downloads","orders");
+  return `<section><div class="wrap" style="max-width:900px;padding-block:40px 72px"><span class="eyebrow">Account</span><h1 class="ck-h">My orders</h1>
+    ${!RO.orders?`<p class="note">Loading…</p>`:RO.orders.length?RO.orders.map(o=>{const st=OSTAT[o.status],files=RO.files[o.listing_id]||[];
+      return `<div class="panel" style="margin-top:18px"><div class="ord-head"><div><h3 style="margin:0">${esc(o.listings?.name||"Plan")}</h3>
+        <p class="note">${esc(o.order_no)} · ${o.tier==="sealed"?"Signed &amp; Sealed":"Complete Plans"} · ${peso(o.amount)} · ${fmtD(o.created_at)}</p></div><span class="pill ${st[1]}">${st[0]}</span></div>
+        ${o.status==="awaiting_payment"?`<p class="note" style="margin-top:8px">Pay by GCash to get your plans.</p><button type="button" class="btn sm" style="margin-top:8px" data-pay="${o.id}">Pay now</button>`:""}
+        ${o.status==="rejected"?`<p class="note" style="margin-top:8px;color:var(--err)">We couldn't confirm your payment${o.admin_note?`: ${esc(o.admin_note)}`:""}.</p><button type="button" class="btn sm" style="margin-top:8px" data-pay="${o.id}">Send payment details again</button>`:""}
+        ${o.status==="submitted"?`<p class="note" style="margin-top:8px">We're checking your GCash payment (Ref ${esc(o.pay_ref||"")}). Your files unlock here once it's confirmed.</p>`:""}
+        ${["paid","shipped"].includes(o.status)?`<h4 style="margin-top:14px">Your files</h4><div class="slots" style="margin-top:8px">${files.map(f=>`<div class="slot"><span class="code">${esc(f.slot)}</span><div class="nm"><b>${esc(SLOTNAME[f.slot]||f.slot)}</b><small>${esc(f.file_name||"")}</small></div><button type="button" class="btn sm ghost" data-dl="${esc(f.kind)}|${esc(f.path)}">Download</button></div>`).join("")||`<p class="note">No files found. Message us and we'll sort it out.</p>`}</div>`:""}
+        ${o.tier==="sealed"&&o.status==="paid"?`<p class="note" style="margin-top:10px">The architect is preparing your signed and sealed copy. The LBC tracking number appears here once it ships.</p>`:""}
+        ${o.status==="shipped"?`<p style="margin-top:10px"><b>LBC tracking number:</b> <span class="num">${esc(o.tracking_no||"")}</span></p>`:""}</div>`;}).join("")
+      :`<div class="empty" style="margin-top:18px">No orders yet. <a class="lnk" href="/browse">Browse plans</a></div>`}</div></section>`;}
+function bindOrders(){
+  bindAuthButtons();
+  if(!ME.user||!sb) return;
+  if(!RO.orders){loadOrders().then(()=>{if(curRoute()==="orders")route();});return;}
+  document.querySelectorAll("[data-pay]").forEach(b=>b.addEventListener("click",()=>{const o=RO.orders.find(x=>x.id===b.dataset.pay);
+    Object.assign(CK,{order:o,orderId:o.id,slug:o.listings?.slug||"",tier:o.tier,pending:false,err:"",busy:""});ckSave();go("checkout");}));
+  document.querySelectorAll("[data-dl]").forEach(b=>b.addEventListener("click",async()=>{const [kind,path]=b.dataset.dl.split("|");
+    if(kind==="image"){window.open(imgURL(path),"_blank","noopener");return;}
+    const w=window.open("","_blank");
+    const {data,error}=await sb.storage.from("plan-files").createSignedUrl(path,300,{download:true});
+    if(error||!data){w?.close();toast("That file couldn't be opened: "+(error?.message||""));return;}
+    if(w) w.location=data.signedUrl; else location.href=data.signedUrl;}));
+}
+
+const RS={tab:"overview",step:0,draft:null,err:"",listings:null,orders:null,busy:"",del:null};
 const sellerPill=()=>({approved:["PRC-Verified","ok"],pending:["Being checked","wait"],info:["More info needed","bad"],rejected:["Not approved","bad"]})[ME.seller.status];
 async function loadMyListings(){
   const {data,error}=await sb.from("listings").select("*,listing_files(slot,kind,path,file_name,size_bytes),listing_signers(*)").eq("seller_id",ME.seller.id).order("updated_at",{ascending:false});
   RS.listings=error?[]:data;
+  const o=await sb.from("orders").select("*,listings(name,slug)").eq("seller_id",ME.seller.id).order("created_at",{ascending:false});
+  RS.orders=o.error?[]:o.data;
 }
 function signInPrompt(title,body,to){
   return `<section><div class="wrap" style="max-width:640px"><span class="eyebrow">${title}</span><h1 style="margin-top:10px;font-size:clamp(2rem,4vw,2.8rem)">${body}</h1>
@@ -1304,7 +1456,7 @@ function scOverview(){
   const s=ME.seller,L=RS.listings,c=st=>L.filter(l=>l.status===st).length;
   const steps=[["v-done","Application sent",fmtD(s.created_at)],
     s.status==="approved"?["v-done","PRC license checked","PRC-Verified badge added"]:s.status==="pending"?["v-now","PRC license check","Usually within 2 working days"]:["v-now",s.status==="info"?"More info needed":"Not approved","See the note below"],
-    ["","Payout account","Set up with PayMongo when checkout opens"],
+    ["","Payouts","80% of each sale, sent by GCash or bank every Monday"],
     s.status==="approved"?["v-done","Shop is open","Approved listings go live"]:["","Shop opens","After your license is checked"]];
   const fix=L.filter(l=>l.status==="changes"||l.status==="rejected"), drafts=L.filter(l=>l.status==="draft");
   return `<h2>Overview</h2>
@@ -1464,16 +1616,30 @@ async function saveListing(submit){
     toast(submit?`${d.name} was sent for review.`:`${d.name} was saved as a draft.`);
   }catch(e){RS.busy="";RS.err=friendlyErr(e);scRender();}
 }
-function scOrders(){return `<h2>Orders</h2><div class="empty">Orders will appear here once checkout opens. Signed &amp; Sealed orders will show the buyer's sealing form and a box for the LBC tracking number.</div>`;}
-function scPayouts(){return `<h2>Payouts</h2><div class="calc" aria-labelledby="calcTitle">
-        <h3 id="calcTitle">What you keep from a sale</h3>
-        <div class="inputs">
-          <label class="field"><span>Sale price (₱)</span><input type="number" id="c-price" min="0" step="500" value="18000" inputmode="numeric"></label>
-          <label class="field"><span>Payment fee (%)</span><input type="number" id="c-fee" min="0" max="10" step="0.1" value="3" inputmode="decimal"></label>
-        </div>
-        <div class="out" id="c-out"></div>
-        <p class="hint">The fee shown is an example. PayMongo's real rate depends on how the buyer pays. You keep 80% of what remains after the fee.</p>
-      </div><div class="empty">Payouts start once checkout opens. You'll set up your bank account with PayMongo, and your 80% after the payment fee is paid every Monday.</div>`;}
+function scOrders(){
+  const O=RS.orders||[];
+  return `<h2>Orders</h2><p class="note">Orders show here once HouseDesign.ph confirms the buyer's GCash payment.</p>
+  ${O.length?O.map(o=>`<div class="panel"><div class="ord-head"><div><h3 style="margin:0">${esc(o.listings?.name||"Plan")}</h3>
+    <p class="note">${esc(o.order_no)} · ${o.tier==="sealed"?"Signed &amp; Sealed":"Complete Plans"} · ${peso(o.amount)} · you receive ${peso(o.seller_amount)} · paid ${fmtD(o.paid_at||o.created_at)}</p></div>
+    <span class="pill ${OSTAT[o.status][1]}">${OSTAT[o.status][0]}</span></div>
+    ${o.tier==="sealed"?`<div class="ord-grid"><div><span>Buyer</span>${esc(o.buyer_name)}<br>${esc(o.buyer_mobile)}<br>${esc(o.buyer_email)}</div>
+      <div><span>Lot owner</span>${esc(o.lot_owner||"Not given")}</div><div><span>Lot location</span>${esc(o.lot_location||"Not given")}</div>
+      <div><span>LBC delivery address</span>${esc(o.ship_address||"")}</div>${o.buyer_note?`<div><span>Note</span>${esc(o.buyer_note)}</div>`:""}</div>
+      <div class="row2" style="margin-top:14px;align-items:end"><label class="field"><span>LBC tracking number</span><input type="text" id="trk-${o.id}" maxlength="40" value="${esc(o.tracking_no||"")}" placeholder="After you ship the sealed set"></label>
+      <button type="button" class="btn sm" data-trk="${o.id}">${o.tracking_no?"Update tracking":"Save tracking"}</button></div>
+      <p class="hint">Have every discipline signed and sealed, ship by LBC, then post the tracking number. Your payout for this order is released after that.</p>`
+    :`<p class="note" style="margin-top:8px">The buyer downloads the files from My orders. Nothing for you to send.</p>`}</div>`).join("")
+  :`<div class="empty">No paid orders yet.</div>`}`;}
+function scPayouts(){
+  const O=RS.orders||[], due=O.filter(o=>o.payout_status!=="paid"), paid=O.filter(o=>o.payout_status==="paid");
+  const sum=a=>a.reduce((t,o)=>t+o.seller_amount,0), ready=due.filter(o=>o.tier==="complete"||o.status==="shipped");
+  return `<h2>Payouts</h2><div class="stats">
+    <div class="stat"><span>Ready for Monday</span><b>${peso(sum(ready))}</b><small>${ready.length} order${ready.length===1?"":"s"}</small></div>
+    <div class="stat"><span>Held until shipped</span><b>${peso(sum(due)-sum(ready))}</b><small>Signed &amp; Sealed, no tracking yet</small></div>
+    <div class="stat"><span>Paid to you</span><b>${peso(sum(paid))}</b><small>${paid.length} order${paid.length===1?"":"s"}</small></div></div>
+    <div class="panel"><h3>How payouts work</h3><p class="note">You receive 80% of every sale. HouseDesign.ph sends payouts by GCash or bank every Monday. Signed &amp; Sealed payouts are released after you post the LBC tracking number.</p></div>
+    ${O.length?`<div class="panel scroll-x"><h3>History</h3><table class="t"><thead><tr><th>Order</th><th>Plan</th><th>Your share</th><th>Payout</th></tr></thead><tbody>
+    ${O.map(o=>`<tr><td class="num">${esc(o.order_no)}</td><td>${esc(o.listings?.name||"")}</td><td class="num">${peso(o.seller_amount)}</td><td>${o.payout_status==="paid"?`Sent ${fmtD(o.payout_at)}${o.payout_ref?` · ${esc(o.payout_ref)}`:""}`:(o.tier==="sealed"&&o.status!=="shipped"?"Held until shipped":"Next Monday")}</td></tr>`).join("")}</tbody></table></div>`:""}`;}
 function scProfile(){
   return `<h2>Shop profile</h2><form class="panel" id="profForm" novalidate>${applyFields(ME.seller)}
     ${ME.seller.status==="approved"?`<p class="note" style="margin-top:12px">Changing your PRC license number sends your shop back for checking.</p>`:""}
@@ -1490,6 +1656,11 @@ function bindSeller(){
 function bindScBody(){
   const m=document.getElementById("scMain");
   m.querySelectorAll("[data-signout]").forEach(b=>b.addEventListener("click",signOut));
+  m.querySelectorAll("[data-trk]").forEach(b=>b.addEventListener("click",async()=>{const id=b.dataset.trk,v=document.getElementById("trk-"+id).value.trim();
+    if(v.length<5){toast("Enter the LBC tracking number.");return;}
+    b.disabled=true;const {data,error}=await sb.from("orders").update({tracking_no:v}).eq("id",id).select("*,listings(name,slug)").single();
+    if(error){b.disabled=false;toast("That didn't save: "+error.message);return;}
+    RS.orders=RS.orders.map(o=>o.id===id?data:o);scRender();toast("Tracking saved. The buyer can see it in My orders.");}));
   m.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>{RS.tab=b.dataset.goto;RS.err="";scRender();}));
   m.querySelectorAll("[data-new]").forEach(b=>b.addEventListener("click",()=>{RS.draft=newDraft();RS.step=0;RS.err="";RS.tab="new";scRender();window.scrollTo(0,0);}));
   m.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>{const l=RS.listings.find(x=>x.id===b.dataset.edit);RS.draft=draftFrom(l);RS.step=0;RS.err="";RS.tab="new";scRender();window.scrollTo(0,0);}));
@@ -1537,23 +1708,25 @@ function bindScBody(){
 }
 
 /* ================= ADMIN (live) ================= */
-const RA={tab:"overview",sellers:null,listings:null,waitlist:null,checks:{},err:""};
+const RA={tab:"overview",sellers:null,listings:null,waitlist:null,orders:null,checks:{},err:""};
 const CHECKS_SELLER=["PRC license is active on the PRC's online verification","Name on the PRC record matches the applicant","Portfolio looks like the applicant's own work"];
 const CHECKS_LISTING=["All required PDFs open and match the plan name","Seller's PRC license is verified on the PRC website","Sheets match the seller's profession and the plan name","Pictures show no dimensions or title block details","Prices and minimum lot size look reasonable"];
 const SSTAT={pending:["Waiting","wait"],info:["More info asked","wait"],approved:["Approved","ok"],rejected:["Rejected","bad"]};
 async function loadAdmin(){
-  const [s,l,w]=await Promise.all([
+  const [s,l,w,o]=await Promise.all([
     sb.from("sellers").select("*").order("created_at",{ascending:true}),
     sb.from("listings").select("*,sellers(shop_name,profession,prc_no,status),listing_files(slot,kind,bucket,path,file_name,size_bytes),listing_signers(*)").neq("status","draft").order("updated_at",{ascending:true}),
-    sb.from("waitlist").select("*").order("created_at",{ascending:false})]);
-  RA.sellers=s.data||[];RA.listings=l.data||[];RA.waitlist=w.data||[];RA.err=[s.error,l.error,w.error].find(Boolean)?.message||"";
+    sb.from("waitlist").select("*").order("created_at",{ascending:false}),
+    sb.from("orders").select("*,listings(name,slug),sellers(shop_name)").order("created_at",{ascending:false})]);
+  PAYCFG=null;await loadPayCfg();
+  RA.sellers=s.data||[];RA.listings=l.data||[];RA.waitlist=w.data||[];RA.orders=o.data||[];RA.err=[s.error,l.error,w.error,o.error].find(Boolean)?.message||"";
 }
 function viewAdmin(){
   if(!sb) return msgPage("Admin is unavailable","We can't reach the server right now.");
   if(!ME.ready) return loadingPage();
   if(!ME.user) return signInPrompt("Admin","Sign in to the back office","admin");
   if(ME.profile?.role!=="admin") return msgPage("This page is for the HouseDesign.ph team","Your account doesn't have admin access.");
-  const n=RA.sellers?{sellers:RA.sellers.filter(s=>s.status==="pending").length,listings:RA.listings.filter(l=>l.status==="review").length}:{};
+  const n=RA.sellers?{sellers:RA.sellers.filter(s=>s.status==="pending").length,listings:RA.listings.filter(l=>l.status==="review").length,payouts:RA.orders.filter(o=>o.status==="submitted").length}:{};
   return `<div class="wrap sc-top"><div><span class="eyebrow">Admin</span><h1 style="margin-top:6px">HouseDesign.ph back office</h1></div></div>
   <div class="wrap sc"><nav class="sc-nav" aria-label="Admin">
     ${[["overview","Overview"],["sellers","Seller approvals"],["listings","Listing review"],["waitlist","Waitlist"],["payouts","Orders and payouts"]].map(([k,l])=>`<button type="button" data-ad="${k}" ${RA.tab===k?'aria-current="page"':""}>${l}${n[k]?`<span class="badge-n">${n[k]}</span>`:""}</button>`).join("")}
@@ -1564,6 +1737,7 @@ function adRender(){const y=window.scrollY;app.innerHTML=`<div>${viewAdmin()}</d
 function adOverview(){
   const ps=RA.sellers.filter(s=>s.status==="pending"),pl=RA.listings.filter(l=>l.status==="review");
   return `<h2>Overview</h2><div class="stats">
+    <div class="stat"><span>Payments to check</span><b>${RA.orders.filter(o=>o.status==="submitted").length}</b><small>${RA.orders.filter(o=>["paid","shipped"].includes(o.status)).length} paid orders</small></div>
     <div class="stat"><span>Sellers to approve</span><b>${ps.length}</b><small>${RA.sellers.filter(s=>s.status==="approved").length} approved</small></div>
     <div class="stat"><span>Listings to review</span><b>${pl.length}</b><small>${RA.listings.filter(l=>l.status==="live").length} live</small></div>
     <div class="stat"><span>Buyer waitlist</span><b>${RA.waitlist.filter(w=>w.kind==="buyer").length}</b><small>Lot owners</small></div>
@@ -1619,7 +1793,35 @@ function adWaitlist(){
     ${W.map(w=>`<tr><td>${esc(w.name)}</td><td>${esc(w.email)}</td><td>${w.kind==="buyer"?"Lot owner":"Architect"}</td><td>${w.kind==="buyer"?`${esc(w.place||"")}${w.lot_w?` · lot ${w.lot_w} × ${w.lot_d||"?"} m`:""}`:`PRC ${esc(w.prc_no||"—")}${w.plans!=null?` · ${w.plans} plans`:""}`}</td><td class="num">${fmtD(w.created_at)}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No sign-ups yet.</div>`}
     <textarea id="emailList" class="sr" readonly hidden>${esc(W.map(w=>w.email).join(", "))}</textarea>`;
 }
-function adPayouts(){return `<h2>Orders and payouts</h2><div class="empty">Orders, held payments and the Monday payout run appear here once PayMongo checkout is connected in Stage 3.</div>`;}
+function adPayouts(){
+  const O=RA.orders, chk=O.filter(o=>o.status==="submitted"), wait=O.filter(o=>o.status==="awaiting_payment"||o.status==="rejected"),
+    paid=O.filter(o=>["paid","shipped"].includes(o.status)), c=PAYCFG||{};
+  const due=paid.filter(o=>o.payout_status!=="paid"&&(o.tier==="complete"||o.status==="shipped"));
+  return `<h2>Orders and payouts</h2>
+  <div class="panel"><h3>Payments to check${chk.length?` (${chk.length})`:""}</h3>
+    <p class="note">Open GCash, find the reference number and amount, then confirm. Confirming unlocks the buyer's files right away.</p>
+    ${chk.length?chk.map(o=>`<div class="panel" style="margin-top:12px"><div class="ord-head"><div><b>${esc(o.order_no)} · ${esc(o.listings?.name||"")}</b>
+      <p class="note">${o.tier==="sealed"?"Signed &amp; Sealed":"Complete Plans"} · ${esc(o.sellers?.shop_name||"")} · submitted ${fmtD(o.submitted_at||o.created_at)}</p></div><b class="num" style="font-size:1.3rem">${peso(o.amount)}</b></div>
+      <div class="ord-grid"><div><span>GCash reference</span><b class="num">${esc(o.pay_ref||"")}</b></div><div><span>Buyer</span>${esc(o.buyer_name)}<br>${esc(o.buyer_mobile)}<br>${esc(o.buyer_email)}</div></div>
+      <div id="proof-${o.id}"><button type="button" class="btn sm ghost" style="margin-top:10px" data-proof="${o.id}|${esc(o.pay_proof_path||"")}">Show receipt screenshot</button></div>
+      <div class="field" style="margin-top:12px"><span>Note to the buyer (required to reject)</span><input type="text" id="onote-${o.id}" maxlength="300" placeholder="e.g. Reference number not found, amount short by ₱500"></div>
+      <p class="err-msg" role="alert" id="oerr-${o.id}"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn sm" data-ord="${o.id}:paid">Confirm payment</button><button type="button" class="btn sm ghost" data-ord="${o.id}:rejected">Reject</button></div></div>`).join("")
+    :`<div class="empty">No payments waiting.</div>`}</div>
+  <div class="panel scroll-x"><h3>Payouts to send${due.length?` (${peso(due.reduce((t,o)=>t+o.seller_amount,0))})`:""}</h3>
+    ${paid.length?`<table class="t"><thead><tr><th>Order</th><th>Plan / shop</th><th>Paid</th><th>Platform 20%</th><th>Seller 80%</th><th>Status</th><th>Payout</th></tr></thead><tbody>
+    ${paid.map(o=>{const can=o.tier==="complete"||o.status==="shipped";return `<tr><td class="num">${esc(o.order_no)}<span class="sub">${fmtD(o.paid_at||o.created_at)}</span></td><td>${esc(o.listings?.name||"")}<span class="sub">${esc(o.sellers?.shop_name||"")}</span></td>
+      <td class="num">${peso(o.amount)}</td><td class="num">${peso(o.platform_fee)}</td><td class="num">${peso(o.seller_amount)}</td>
+      <td>${o.tier==="sealed"?(o.status==="shipped"?`Shipped · LBC ${esc(o.tracking_no)}`:"Waiting for LBC tracking"):"Downloaded"}</td>
+      <td>${o.payout_status==="paid"?`Sent ${fmtD(o.payout_at)}${o.payout_ref?`<span class="sub">${esc(o.payout_ref)}</span>`:""}`:can?`<input type="text" id="pref-${o.id}" maxlength="60" placeholder="GCash/bank ref" style="width:130px"> <button type="button" class="btn sm" data-payout="${o.id}">Mark sent</button>`:"Held"}</td></tr>`;}).join("")}</tbody></table>`:`<div class="empty">No paid orders yet.</div>`}</div>
+  ${wait.length?`<div class="panel scroll-x"><h3>Not paid yet</h3><table class="t"><thead><tr><th>Order</th><th>Plan</th><th>Buyer</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+    ${wait.map(o=>`<tr><td class="num">${esc(o.order_no)}<span class="sub">${fmtD(o.created_at)}</span></td><td>${esc(o.listings?.name||"")}</td><td>${esc(o.buyer_name)}<span class="sub">${esc(o.buyer_mobile)}</span></td><td class="num">${peso(o.amount)}</td><td><span class="pill ${OSTAT[o.status][1]}">${OSTAT[o.status][0]}</span></td></tr>`).join("")}</tbody></table></div>`:""}
+  <div class="panel"><h3>GCash payment settings</h3><p class="note">Buyers see these at checkout.</p>
+    <div class="fgrid" style="margin-top:12px"><label class="field"><span>GCash account name</span><input type="text" id="gc-name" maxlength="80" value="${esc(c.account_name||"")}"></label>
+    <label class="field"><span>GCash number</span><input type="text" id="gc-num" inputmode="tel" maxlength="20" value="${esc(c.number||"")}" placeholder="09XX XXX XXXX"></label>
+    <label class="field full"><span>GCash QR code image</span><input type="file" id="gc-qr" accept="image/jpeg,image/png,image/webp"></label></div>
+    ${c.qr_path?`<img src="${esc(qrURL(c.qr_path))}" alt="Current GCash QR code" style="width:180px;margin-top:10px;border:1px solid var(--line-2);border-radius:var(--r)">`:`<p class="hint">No QR code uploaded yet. Buyers can't pay until you add a QR code or a number.</p>`}
+    <p class="err-msg" role="alert" id="gc-err"></p><button type="button" class="btn sm" id="gc-save">Save payment settings</button></div>`;}
 function bindAdmin(){
   bindAuthButtons();
   if(ME.profile?.role!=="admin") return;
@@ -1651,6 +1853,32 @@ function bindAdmin(){
     const {data,error}=await sb.storage.from("plan-files").createSignedUrl(path,300);
     if(error||!data){w?.close();toast("That file couldn't be opened: "+(error?.message||""));return;}
     if(w) w.location=data.signedUrl; else location.href=data.signedUrl;}));
+  document.querySelectorAll("[data-proof]").forEach(b=>b.addEventListener("click",async()=>{const [id,path]=b.dataset.proof.split("|");
+    if(!path){toast("No screenshot was attached.");return;}
+    const {data,error}=await sb.storage.from("payment-proofs").createSignedUrl(path,600);
+    if(error||!data){toast("The screenshot couldn't be opened: "+(error?.message||""));return;}
+    document.getElementById("proof-"+id).innerHTML=`<a href="${esc(data.signedUrl)}" target="_blank" rel="noopener"><img class="proof" src="${esc(data.signedUrl)}" alt="GCash receipt screenshot"></a>`;}));
+  document.querySelectorAll("[data-ord]").forEach(b=>b.addEventListener("click",async()=>{const [id,st]=b.dataset.ord.split(":"),note=document.getElementById("onote-"+id).value.trim(),err=document.getElementById("oerr-"+id);
+    if(st==="rejected"&&!note){err.textContent="Write a note so the buyer knows what to fix.";return;}
+    b.disabled=true;const {error}=await sb.from("orders").update({status:st,admin_note:note||null}).eq("id",id);
+    if(error){b.disabled=false;err.textContent="That didn't save: "+error.message;return;}
+    await loadAdmin();adRender();toast(st==="paid"?"Payment confirmed. The buyer's files are unlocked.":"Rejected. The buyer sees your note.");}));
+  document.querySelectorAll("[data-payout]").forEach(b=>b.addEventListener("click",async()=>{const id=b.dataset.payout,ref=document.getElementById("pref-"+id).value.trim();
+    b.disabled=true;const {error}=await sb.from("orders").update({payout_status:"paid",payout_ref:ref||null}).eq("id",id);
+    if(error){b.disabled=false;toast("That didn't save: "+error.message);return;}
+    await loadAdmin();adRender();toast("Payout marked as sent.");}));
+  document.getElementById("gc-save")?.addEventListener("click",async e=>{const b=e.currentTarget,err=document.getElementById("gc-err");err.textContent="";
+    const name=document.getElementById("gc-name").value.trim(),num=document.getElementById("gc-num").value.trim(),f=document.getElementById("gc-qr").files[0];
+    if(name.length<2){err.textContent="Enter the GCash account name.";return;}
+    b.disabled=true;let qr=(PAYCFG||{}).qr_path||"";
+    if(f){if(f.size>5*1024*1024){b.disabled=false;err.textContent="Use a QR image under 5 MB.";return;}
+      const ext=(f.name.split(".").pop()||"png").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,4)||"png",path=`gcash-qr-${Date.now()}.${ext}`;
+      const {error:ue}=await sb.storage.from("site-assets").upload(path,f,{contentType:f.type||"image/png"});
+      if(ue){b.disabled=false;err.textContent="The QR image didn't upload: "+ue.message;return;}
+      if(qr) sb.storage.from("site-assets").remove([qr]); qr=path;}
+    const {error}=await sb.from("site_settings").upsert({key:"gcash",value:{account_name:name,number:num,qr_path:qr},updated_at:new Date().toISOString()});
+    if(error){b.disabled=false;err.textContent="That didn't save: "+error.message;return;}
+    PAYCFG=null;await loadPayCfg();adRender();toast("Payment settings saved.");});
   document.getElementById("copyEmails")?.addEventListener("click",async e=>{
     const t=document.getElementById("emailList").value;
     try{await navigator.clipboard.writeText(t);toast("Emails copied.");}catch(_){toast("Copy didn't work. Select the emails from the table instead.");}});
@@ -1661,7 +1889,9 @@ sb?.auth.onAuthStateChange(ev=>{setTimeout(async()=>{
   if(ev==="PASSWORD_RECOVERY"){await loadMe();go("reset-password");return;}
   if(ev==="SIGNED_IN"||ev==="SIGNED_OUT"||ev==="USER_UPDATED"){
     const was=ME.user?.id;await loadMe();
-    if(was!==ME.user?.id){RS.listings=null;RA.sellers=null;if(["seller-center","admin","sign-in"].includes(curRoute()))route();}
+    if(was!==ME.user?.id){RS.listings=null;RS.orders=null;RA.sellers=null;RO.orders=null;if(!ME.user){CK.order=null;}
+      if(ME.user&&!was&&CK.pending&&CK.slug&&["sign-in","home","seller-center"].includes(curRoute())){go("checkout");return;}
+      if(["seller-center","admin","sign-in","checkout","orders"].includes(curRoute()))route();}
   }},0);});
 
 const STYLE_CHOICES=["Modern Tropical","Contemporary","Minimalist","Modern Filipino","Mediterranean"];
@@ -1750,7 +1980,7 @@ function viewPrivacy(){
       <li><b>Supabase</b>, which hosts our database, sign-in and file storage (servers in Singapore).</li>
       <li><b>GitHub Pages</b>, which hosts the website.</li>
       <li><b>Google and Meta</b>, only for visitors who accept cookies.</li>
-      <li><b>PayMongo</b>, once checkout opens, to process payments and seller payouts.</li>
+      <li><b>GCash</b>, which processes the payments you send us. Receipt screenshots you upload are stored privately and seen only by our team.</li>
       <li>Buyers see a seller's shop name, profession, PRC number and town. We never sell your information.</li>
     </ul>
     <h2>How long we keep it</h2>
@@ -1763,8 +1993,8 @@ function viewPrivacy(){
 }
 
 /* ---------- router ---------- */
-const ROUTES=["browse","how-it-works","sell","waitlist","seller-center","admin","sign-in","reset-password","privacy"];
-const PRIVATE_ROUTES=["seller-center","admin","sign-in","reset-password"];
+const ROUTES=["browse","how-it-works","sell","waitlist","seller-center","admin","sign-in","reset-password","privacy","checkout","orders"];
+const PRIVATE_ROUTES=["seller-center","admin","sign-in","reset-password","checkout","orders"];
 function curRoute(){
   const p=location.pathname.replace(/\/+$/,"")||"/";
   if(p==="/"||p==="/index.html") return "home";
@@ -1775,12 +2005,14 @@ function pathOf(k){return k==="home"?"/":k.startsWith("plan-")?"/plans/"+k.slice
 function go(k,replace){const p=pathOf(k);if(location.pathname!==p||location.hash)history[replace?"replaceState":"pushState"]({},"",p);route();window.scrollTo(0,0);}
 const SITE="https://housedesign.ph";
 const ROUTE_META={
-  home:["HouseDesign.ph | House Plans from PRC-Licensed Filipino Architects","Browse and buy complete house plans from PRC-licensed Filipino architects. Instant download after payment, or signed and sealed copies shipped by LBC."],
+  home:["HouseDesign.ph | House Plans from PRC-Licensed Filipino Architects","Browse and buy complete house plans from PRC-licensed Filipino architects. Pay by GCash and download once your payment is confirmed, or order signed and sealed copies shipped by LBC."],
   browse:["Browse House Plans by Lot Size | HouseDesign.ph","Find a house plan that fits your lot. Filter complete plan sets from PRC-licensed architects by lot width and depth, style, storeys and bedrooms."],
-  "how-it-works":["How Buying a House Plan Works | HouseDesign.ph","Preview every sheet, pay through PayMongo, and download your complete plan set right away, or order a signed and sealed copy delivered by LBC."],
+  "how-it-works":["How Buying a House Plan Works | HouseDesign.ph","Preview every sheet, pay by GCash, and download your complete plan set once payment is confirmed, or order a signed and sealed copy delivered by LBC."],
   sell:["Sell Your House Plans | HouseDesign.ph","PRC-licensed architects and civil engineers: open a shop, list complete plan sets, set your own prices and get paid every Monday."],
   waitlist:["Join the Waitlist | HouseDesign.ph","Get a launch discount on your first house plan, or apply as one of the first 50 Pioneer Sellers."],
   privacy:["Privacy Policy | HouseDesign.ph","How HouseDesign.ph collects, uses and protects your personal information under the Data Privacy Act of 2012 (RA 10173)."],
+  checkout:["Checkout | HouseDesign.ph","Pay for your house plan by GCash."],
+  orders:["My orders | HouseDesign.ph","Your HouseDesign.ph orders and plan downloads."],
   notfound:["Page not found | HouseDesign.ph","This page doesn't exist."]
 };
 function setMeta(title,desc,path,robots,image){
@@ -1807,8 +2039,8 @@ function route(){
     else h="notfound";}
   if(!html){
     nav=h.startsWith("plan-")?"notfound":h;
-    html={home:viewHome,browse:viewBrowse,"how-it-works":viewHow,sell:viewSell,waitlist:viewWaitlist,"seller-center":viewSeller,admin:viewAdmin,"sign-in":viewSignIn,"reset-password":viewReset,privacy:viewPrivacy,notfound:()=>msgPage("Page not found","This page doesn't exist or was moved. <a href=\"/browse\">Browse house plans</a> instead.")}[nav]();
-    after={home:bindHome,browse:bindBrowse,"how-it-works":()=>{},sell:bindForms,waitlist:bindForms,"seller-center":bindSeller,admin:bindAdmin,"sign-in":bindSignIn,"reset-password":bindReset,privacy:()=>{},notfound:()=>{}}[nav];
+    html={home:viewHome,browse:viewBrowse,"how-it-works":viewHow,sell:viewSell,waitlist:viewWaitlist,"seller-center":viewSeller,admin:viewAdmin,"sign-in":viewSignIn,"reset-password":viewReset,privacy:viewPrivacy,checkout:viewCheckout,orders:viewOrders,notfound:()=>msgPage("Page not found","This page doesn't exist or was moved. <a href=\"/browse\">Browse house plans</a> instead.")}[nav]();
+    after={home:bindHome,browse:bindBrowse,"how-it-works":()=>{},sell:bindForms,waitlist:bindForms,"seller-center":bindSeller,admin:bindAdmin,"sign-in":bindSignIn,"reset-password":bindReset,privacy:()=>{},checkout:bindCheckout,orders:bindOrders,notfound:()=>{}}[nav];
     const meta=ROUTE_META[nav]||["HouseDesign.ph","House plans from PRC-licensed Filipino architects."];
     setMeta(meta[0],meta[1],pathOf(nav==="notfound"?"home":nav),PRIVATE_ROUTES.includes(nav)||nav==="notfound"?"noindex,nofollow":"index,follow");
   }
@@ -1848,10 +2080,10 @@ document.getElementById("menuBtn").addEventListener("click",e=>{const n=document
   route();
   await loadMe();
   const h=curRoute();
-  if(["seller-center","admin","sign-in","reset-password"].includes(h)) route();
+  if(["seller-center","admin","sign-in","reset-password","orders"].includes(h)) route();
   await loadLive();
   const h2=curRoute();
-  if(REAL_LOADED&&(h2==="home"||h2==="browse"||h2==="notfound"||h2.startsWith("plan-"))) route();
+  if(REAL_LOADED&&(h2==="home"||h2==="browse"||h2==="notfound"||h2==="checkout"||h2.startsWith("plan-"))) route();
 })();
 </script>
 
