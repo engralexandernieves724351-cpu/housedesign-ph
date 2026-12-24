@@ -80,7 +80,7 @@ button,input,select{font:inherit;letter-spacing:inherit;color:inherit}
 .strip .wrap{display:flex;gap:.6em;justify-content:center;flex-wrap:wrap}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:flex-end;gap:24px;padding-block:14px;max-width:1320px}
+header.top .wrap{display:flex;align-items:flex-end;gap:24px;padding-block:14px;max-width:1060px}
 nav.main{align-items:flex-end}
 .hdr-cta{align-self:center}
 .dd{position:relative}
@@ -93,7 +93,6 @@ nav.main{align-items:flex-end}
 .dd-panel a:hover,.dd-panel .navbtn:hover,.dd-panel a[aria-current="page"]{background:var(--bg);color:var(--ink)}
 .dd-panel [hidden]{display:none!important}
 nav.main a,.navbtn,.hdr-cta{white-space:nowrap}
-@media (max-width:1220px){.hdr-cta{display:none}}
 .logo{display:inline-flex;align-items:stretch;border:1.5px solid currentColor;color:var(--ink);text-decoration:none;white-space:nowrap;flex:none}
 .lg-cell{background:#B5945B;display:grid;place-items:center;padding:4px 7px;border-right:1.5px solid currentColor}
 .lg-word{font-family:var(--display);font-weight:600;font-size:1.12rem;letter-spacing:.14em;line-height:1;padding:9px 11px 7px;display:flex;align-items:center}
