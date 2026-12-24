@@ -836,7 +836,8 @@ function filtered(){
     if(D>0&&p.lotD>D) return false;
     return true;});
   const k={price:(a,b)=>a.t1-b.t1,"price-desc":(a,b)=>b.t1-a.t1,area:(a,b)=>a.fa-b.fa,lot:(a,b)=>a.lotW*a.lotD-b.lotW*b.lotD}[state.sort];
-  return r.sort(k);
+  const rank=p=>p.real?1000+(p.prio||0):0;
+  return r.sort((a,b)=>rank(b)-rank(a)||k(a,b));
 }
 function viewBrowse(){
   return `<div class="page-head"><div class="wrap"><span class="eyebrow">Browse plans</span><h1 style="margin-top:10px;font-size:clamp(2.2rem,4.5vw,3.4rem)">Find a plan that fits your lot</h1>
@@ -858,7 +859,8 @@ function viewBrowse(){
 }
 function renderResults(){
   const r=filtered(); const el=document.getElementById("results"); if(!el) return;
-  document.getElementById("count").textContent=`${r.length} of ${PLANS.length} sample plans`;
+  const nv=r.filter(p=>p.real).length, ns=r.length-nv;
+  document.getElementById("count").textContent=nv?`${nv} verified plan${nv>1?"s":""} · ${ns} sample${ns===1?"":"s"}`:`${r.length} of ${PLANS.length} sample plans`;
   el.innerHTML=r.length?r.map(card).join(""):`<div class="empty" style="grid-column:1/-1">No plan fits those filters yet. Try a larger lot or clear a filter.</div>`;
 }
 function bindBrowse(){
@@ -1068,7 +1070,7 @@ async function signOut(){await sb?.auth.signOut();RS.listings=null;RS.draft=null
 async function loadLive(){
   if(!sb) return;
   const {data,error}=await sb.from("listings")
-    .select("id,slug,name,style,storeys,floor_area,lot_w,lot_d,beds,baths,firewall,description,price_complete,offers_sealed,price_sealed,updated_at,sellers(id,shop_name,profession,prc_no,place,blurb,status),listing_files(slot,kind,path),listing_signers(discipline,name,prc_no)")
+    .select("id,slug,name,style,storeys,floor_area,lot_w,lot_d,beds,baths,firewall,description,price_complete,offers_sealed,price_sealed,updated_at,sellers(id,shop_name,profession,prc_no,place,blurb,status,priority),listing_files(slot,kind,path),listing_signers(discipline,name,prc_no)")
     .eq("status","live").order("updated_at",{ascending:false});
   if(error||!data) return;
   const shops=new Map();
@@ -1078,7 +1080,7 @@ async function loadLive(){
     shops.get(sid).styles.push(l.style);
     const images={};(l.listing_files||[]).filter(f=>f.kind==="image").forEach(f=>images[f.slot]=imgURL(f.path));
     return {real:true,id:l.id,slug:l.slug,name:l.name,style:l.style,storeys:l.storeys,fa:+l.floor_area,lotW:+l.lot_w,lotD:+l.lot_d,beds:l.beds,baths:l.baths,
-      firewall:l.firewall,desc:l.description||"",t1:l.price_complete,t2:l.offers_sealed?l.price_sealed:0,studio:sid,images,signers:l.listing_signers||[],
+      firewall:l.firewall,desc:l.description||"",t1:l.price_complete,t2:l.offers_sealed?l.price_sealed:0,studio:sid,prio:s.priority||0,images,signers:l.listing_signers||[],
       interiors:["R2","R3","R4"].filter(k=>images[k]).length>=2,roof:"hip",louvres:false,garage:false};
   });
   for(let i=PLANS.length-1;i>=0;i--) if(PLANS[i].real) PLANS.splice(i,1);
