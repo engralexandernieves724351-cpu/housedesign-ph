@@ -1333,7 +1333,7 @@ function scNew(){
     <div class="slots">${DISC.map(x=>slotHTML(x.k,x.name,x.req==="optional"?"Optional":"Required",x.files,"application/pdf")).join("")}
     ${slotHTML("O","Other documents","Optional","Bill of materials, specifications","application/pdf")}</div></div>
     <div class="panel"><h3>Pictures buyers see before paying</h3><p class="note" style="margin-bottom:14px">Shown on your listing for everyone, with a HouseDesign.ph watermark. JPG or PNG, up to 20 MB. Add at least 2 interior renders to earn the Interiors badge.</p>
-    <div class="slots">${slotHTML("R1","Exterior perspective","Required","Main picture for cards and the homepage","image/jpeg,image/png")}${slotHTML("R2","Living and dining area","Recommended","Interior render","image/jpeg,image/png")}${slotHTML("R3","Kitchen","Recommended","Interior render","image/jpeg,image/png")}${slotHTML("R4","Bedroom","Recommended","Master bedroom or any bedroom","image/jpeg,image/png")}${slotHTML("R5","More renders","Optional","Other rooms or angles","image/jpeg,image/png")}${slotHTML("FP","Floor plan image, no dimensions","Required","Room names only, no measurements","image/jpeg,image/png")}</div>
+    <div class="slots">${slotHTML("R1","Exterior perspective","Required","Main picture for cards and the homepage","image/jpeg,image/png")}${slotHTML("R2","Living and dining area","Recommended","Interior render","image/jpeg,image/png")}${slotHTML("R3","Kitchen","Recommended","Interior render","image/jpeg,image/png")}${slotHTML("R4","Bedroom","Recommended","Master bedroom or any bedroom","image/jpeg,image/png")}${slotHTML("R5","More renders","Optional","Other rooms or angles","image/jpeg,image/png")}${slotHTML("FP","Floor plan image, no dimensions","Optional","Room names only, no measurements","image/jpeg,image/png")}</div>
     <p class="hint" style="margin-top:10px">${n>=2?`Interiors badge: yes, ${n} interior renders added.`:`Interiors badge: add ${2-n} more interior render${2-n===1?"":"s"} to earn it.`}</p></div>`;}
   if(s===3){
     body=`<div class="panel"><h3>Who signs each set of sheets</h3>
@@ -1383,7 +1383,7 @@ function checkStep(st){
   if(st===1){
     if(!(+d.t1>=1000)) return "Set a Complete Plans price of at least ₱1,000.";
     if(d.offerT2&&!(+d.t2>+d.t1)) return "Signed & Sealed must cost more than Complete Plans, since it includes sealing and shipping.";}
-  if(st===2){const miss=["A","S","E","P","R1","FP"].filter(k=>!d.files[k]||d.files[k].err);
+  if(st===2){const miss=["A","S","E","P","R1"].filter(k=>!d.files[k]||d.files[k].err);
     if(miss.length) return `Upload the required files: ${miss.join(", ")}.`;}
   if(st===3) for(const x of DISC){const sg=d.signers[x.k];const needed=x.req==="always"||(d.offerT2&&x.req==="sealed");
     if(!needed||sg?.self) continue;
