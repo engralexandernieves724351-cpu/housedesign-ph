@@ -894,7 +894,7 @@ function viewPlan(p){
           ${p.ceiling?`<dt>Ceiling height</dt><dd>${p.ceiling}</dd>`:""}
           ${p.structure?`<dt>Structure</dt><dd>${esc(p.structure)}</dd>`:""}
           ${p.roofing?`<dt>Roofing</dt><dd>${esc(p.roofing)}</dd>`:""}
-          ${p.real&&p.signers.length?`<dt>Signed by</dt><dd>${p.signers.map(s=>`${esc({A:"Architectural",S:"Structural",E:"Electrical",P:"Plumbing",M:"Mechanical"}[s.discipline])}: ${esc(s.name)}, PRC ${esc(s.prc_no)}`).join("<br>")}</dd>`:""}
+          ${p.real&&studioOf(p)?`<dt>Prepared by</dt><dd>${esc(studioOf(p).name)}, ${esc(studioOf(p).prof||"")}${studioOf(p).prc?`, PRC No. ${esc(studioOf(p).prc)}`:""}</dd>`:""}
           <dt>Firewall</dt><dd>${p.firewall?"Yes, built to the lot line":"No"}</dd>
           <dt>Design code</dt><dd>NSCP 2015, PD 1096</dd>
         </dl></div>
@@ -1192,7 +1192,7 @@ const DISC=[
   {k:"M",name:"Mechanical",signer:"Professional mechanical engineer",law:"RA 8495",req:"optional",files:"M-1"}
 ];
 const PLAN_SLOTS=["A","S","E","P","M","O"], IMG_SLOTS=["R1","R2","R3","R4","R5","FP"];
-const WIZ=["Plan details","Packages","Plan files","Signatories","Declaration"];
+const WIZ=["Plan details","Packages","Plan files","Declaration"];
 const LSTAT={draft:["Draft",""],review:["In review","wait"],live:["Live","ok"],changes:["Needs changes","bad"],rejected:["Not approved","bad"]};
 const RS={tab:"overview",step:0,draft:null,err:"",listings:null,busy:"",del:null};
 const sellerPill=()=>({approved:["PRC-Verified","ok"],pending:["Being checked","wait"],info:["More info needed","bad"],rejected:["Not approved","bad"]})[ME.seller.status];
@@ -1229,7 +1229,7 @@ function applyFields(s){s=s||{};return `<div class="fgrid">
   <label class="field"><span>Town or city</span><input type="text" id="ap-place" maxlength="80" value="${esc(s.place||"")}" placeholder="e.g. Dasmariñas, Cavite" required></label>
   <label class="field full"><span>One line about your shop</span><input type="text" id="ap-blurb" maxlength="140" value="${esc(s.blurb||"")}"></label>
   <label class="field full"><span>Portfolio link</span><input type="url" id="ap-port" maxlength="300" value="${esc(s.portfolio||"")}" placeholder="Facebook page, Behance or Google Drive"></label></div>
-  <p class="note" id="ap-ce" style="margin-top:12px" ${s.profession==="Civil engineer"?"":"hidden"}>Civil engineers can sell on HouseDesign.ph. Each listing must name the licensed architect who signs the architectural sheets.</p>`;}
+  <p class="note" id="ap-ce" style="margin-top:12px" ${s.profession==="Civil engineer"?"":"hidden"}>Civil engineers can sell on HouseDesign.ph. For Signed &amp; Sealed orders, you arrange for a licensed architect to sign and seal the architectural sheets.</p>`;}
 function readApply(){const v=id=>document.getElementById(id).value.trim();
   return {shop_name:v("ap-name"),profession:document.getElementById("ap-prof").value,prc_no:v("ap-prc"),place:v("ap-place"),blurb:v("ap-blurb")||null,portfolio:v("ap-port")||null};}
 function checkApply(d){
@@ -1335,18 +1335,11 @@ function scNew(){
     <div class="panel"><h3>Pictures buyers see before paying</h3><p class="note" style="margin-bottom:14px">Shown on your listing for everyone, with a HouseDesign.ph watermark. JPG or PNG, up to 20 MB. Add at least 2 interior renders to earn the Interiors badge.</p>
     <div class="slots">${slotHTML("R1","Exterior perspective","Required","Main picture for cards and the homepage","image/jpeg,image/png")}${slotHTML("R2","Living and dining area","Recommended","Interior render","image/jpeg,image/png")}${slotHTML("R3","Kitchen","Recommended","Interior render","image/jpeg,image/png")}${slotHTML("R4","Bedroom","Recommended","Master bedroom or any bedroom","image/jpeg,image/png")}${slotHTML("R5","More renders","Optional","Other rooms or angles","image/jpeg,image/png")}${slotHTML("FP","Floor plan image, no dimensions","Optional","Room names only, no measurements","image/jpeg,image/png")}</div>
     <p class="hint" style="margin-top:10px">${n>=2?`Interiors badge: yes, ${n} interior renders added.`:`Interiors badge: add ${2-n} more interior render${2-n===1?"":"s"} to earn it.`}</p></div>`;}
-  if(s===3){
-    body=`<div class="panel"><h3>Who signs each set of sheets</h3>
-    <p class="note" style="margin-bottom:6px">${isCE?"As a civil engineer, you must name the licensed architect who signs the architectural sheets. Only a licensed architect may sign them.":"Only a licensed architect may sign the architectural sheets."} ${d.offerT2?"Because you offer Signed &amp; Sealed, name the professional for each discipline.":"Name the architect now; the others are needed only if you offer Signed &amp; Sealed."}</p>
-    ${DISC.filter(x=>x.req==="always"||(d.offerT2&&x.req==="sealed")||(d.offerT2&&x.k==="M"&&d.files.M)).map(x=>{const sg=d.signers[x.k]||{};const selfOk=(x.k==="A"&&!isCE)||(x.k==="S"&&isCE);
-      return `<div class="signer"><div class="who"><b>${x.name}</b><small>${x.signer} · ${x.law}</small>${selfOk?`<label class="check" style="margin-top:6px;font-size:.84rem"><input type="checkbox" data-self="${x.k}" ${sg.self?"checked":""}> I sign these sheets</label>`:""}</div>
-        <label class="field"><span>Full name</span><input type="text" data-sn="${x.k}" maxlength="120" value="${esc(sg.self?selfName():sg.name||"")}" ${sg.self?"disabled":""}></label>
-        <label class="field"><span>PRC no.</span><input type="text" data-sp="${x.k}" inputmode="numeric" maxlength="8" value="${esc(sg.self?ME.seller.prc_no:sg.prc||"")}" ${sg.self?"disabled":""}></label></div>`;}).join("")}</div>`;}
-  if(s===4) body=`<div class="panel"><h3>Ownership</h3>
+  if(s===3) body=`<div class="panel"><h3>Ownership</h3>
     <label class="toggle" style="margin-bottom:10px"><input type="radio" name="own" value="original" ${d.own==="original"?"checked":""}><span><b>This is my original design</b><small>No client paid for exclusive rights to it.</small></span></label>
     <label class="toggle"><input type="radio" name="own" value="client" ${d.own==="client"?"checked":""}><span><b>This was designed for a client</b><small>I have the client's written permission to sell it.</small></span></label>
     ${d.own==="client"?`<label class="check" style="margin-top:12px"><input type="checkbox" id="w-perm" ${d.perm?"checked":""}> I have the client's written permission and can show it if asked.</label>`:""}</div>
-    <div class="panel"><h3>Responsibility</h3><label class="check" style="align-items:flex-start"><input type="checkbox" id="w-resp" ${d.resp?"checked":""} style="margin-top:5px"> <span>These plans follow NSCP 2015 and the National Building Code (PD 1096). I and the professionals named on this listing are responsible for the sheets we sign. Each sale allows the buyer to build one house.</span></label></div>
+    <div class="panel"><h3>Responsibility</h3><label class="check" style="align-items:flex-start"><input type="checkbox" id="w-resp" ${d.resp?"checked":""} style="margin-top:5px"> <span>I am the licensed professional responsible for these plans (${esc(ME.seller.profession)}, PRC No. ${esc(ME.seller.prc_no)}). They follow NSCP 2015 and the National Building Code (PD 1096). Each sale allows the buyer to build one house.${d.offerT2?" For Signed &amp; Sealed orders, I will have each discipline signed and sealed by the right licensed professional, and I will ship the sealed set to the buyer by LBC and post the tracking number.":""}</span></label></div>
     <div class="panel"><h3>Summary</h3><dl class="spec">
       <dt>Plan</dt><dd>${esc(d.name)} · ${esc(d.style)} · ${esc(d.storeys)}-storey · ${esc(d.fa)} sqm</dd>
       <dt>Minimum lot</dt><dd>${esc(d.lotW)} × ${esc(d.lotD)} m</dd>
@@ -1369,8 +1362,7 @@ function readWiz(){
   const d=RS.draft,v=id=>document.getElementById(id);
   if(RS.step===0&&v("w-name")) Object.assign(d,{name:v("w-name").value.trim(),style:v("w-style").value,storeys:v("w-storeys").value,fa:v("w-fa").value,lotW:v("w-lotW").value,lotD:v("w-lotD").value,beds:v("w-beds").value,baths:v("w-baths").value,firewall:v("w-fw").checked,desc:v("w-desc").value.trim()});
   if(RS.step===1&&v("w-t1")){d.t1=v("w-t1").value;d.offerT2=v("w-offer").checked;if(v("w-t2"))d.t2=v("w-t2").value;}
-  if(RS.step===3) document.querySelectorAll("[data-sn]").forEach(i=>{const k=i.dataset.sn;d.signers[k]=d.signers[k]||{};if(!d.signers[k].self){d.signers[k].name=i.value.trim();d.signers[k].prc=document.querySelector(`[data-sp="${k}"]`).value.trim();}});
-  if(RS.step===4&&v("w-resp")){d.own=document.querySelector("input[name=own]:checked")?.value||"";d.perm=!!v("w-perm")?.checked;d.resp=v("w-resp").checked;}
+  if(RS.step===3&&v("w-resp")){d.own=document.querySelector("input[name=own]:checked")?.value||"";d.perm=!!v("w-perm")?.checked;d.resp=v("w-resp").checked;}
 }
 function checkStep(st){
   const d=RS.draft;
@@ -1385,11 +1377,7 @@ function checkStep(st){
     if(d.offerT2&&!(+d.t2>+d.t1)) return "Signed & Sealed must cost more than Complete Plans, since it includes sealing and shipping.";}
   if(st===2){const miss=["A","S","E","P","R1"].filter(k=>!d.files[k]||d.files[k].err);
     if(miss.length) return `Upload the required files: ${miss.join(", ")}.`;}
-  if(st===3) for(const x of DISC){const sg=d.signers[x.k];const needed=x.req==="always"||(d.offerT2&&x.req==="sealed");
-    if(!needed||sg?.self) continue;
-    if(!sg?.name||sg.name.length<2) return `Name the ${x.signer.toLowerCase()} who signs the ${x.name.toLowerCase()} sheets.`;
-    if(!/^\d{5,8}$/.test(sg.prc||"")) return `Enter the PRC license number for ${sg.name}, digits only.`;}
-  if(st===4){
+  if(st===3){
     if(!d.own) return "Say whether this is your original design or a client's.";
     if(d.own==="client"&&!d.perm) return "Confirm you have the client's written permission.";
     if(!d.resp) return "Tick the responsibility statement to submit.";}
@@ -1414,12 +1402,6 @@ async function saveListing(submit){
     if(id){const {error}=await sb.from("listings").update(row).eq("id",id);if(error)throw error;}
     else{const {data,error}=await sb.from("listings").insert({...row,seller_id:ME.seller.id,slug:slugify(d.name)+"-"+Math.random().toString(36).slice(2,6)}).select("id").single();if(error)throw error;id=d.id=data.id;}
     d.status="draft";
-    say("Saving signatories…");
-    const {error:de}=await sb.from("listing_signers").delete().eq("listing_id",id);if(de)throw de;
-    const signers=DISC.map(x=>{const sg=d.signers[x.k];if(!sg)return null;
-      return sg.self?{listing_id:id,discipline:x.k,name:selfName(),prc_no:ME.seller.prc_no,is_self:true}:(sg.name?.length>=2&&/^\d{5,8}$/.test(sg.prc||"")?{listing_id:id,discipline:x.k,name:sg.name,prc_no:sg.prc,is_self:false}:null);}).filter(Boolean)
-      .filter(r=>DISC.find(x=>x.k===r.discipline).req==="always"||d.offerT2);
-    if(signers.length){const {error}=await sb.from("listing_signers").insert(signers);if(error)throw error;}
     const todo=Object.entries(d.files).filter(([,f])=>f.file);
     let i=0;
     for(const [slot,f] of todo){
@@ -1515,7 +1497,7 @@ function bindScBody(){
 /* ================= ADMIN (live) ================= */
 const RA={tab:"overview",sellers:null,listings:null,waitlist:null,checks:{},err:""};
 const CHECKS_SELLER=["PRC license is active on the PRC's online verification","Name on the PRC record matches the applicant","Portfolio looks like the applicant's own work"];
-const CHECKS_LISTING=["All required PDFs open and match the plan name","Sheets carry the right signatory for each discipline","Architectural sheets are signed by a licensed architect","Pictures show no dimensions or title block details","Prices and minimum lot size look reasonable"];
+const CHECKS_LISTING=["All required PDFs open and match the plan name","Seller's PRC license is verified on the PRC website","Sheets match the seller's profession and the plan name","Pictures show no dimensions or title block details","Prices and minimum lot size look reasonable"];
 const SSTAT={pending:["Waiting","wait"],info:["More info asked","wait"],approved:["Approved","ok"],rejected:["Rejected","bad"]};
 async function loadAdmin(){
   const [s,l,w]=await Promise.all([
@@ -1581,7 +1563,7 @@ function adListings(){
       <div><h3 style="margin:0">${esc(l.name)}</h3><p class="note">${esc(l.sellers?.shop_name||"")} · ${esc(l.style)} · ${l.storeys}-storey · ${l.floor_area} sqm · lot ${l.lot_w} × ${l.lot_d} m · updated ${fmtD(l.updated_at)}</p></div><span class="pill wait">In review</span></div>
       <dl class="spec" style="margin-top:10px"><dt>Complete Plans</dt><dd>${peso(l.price_complete)}</dd><dt>Signed &amp; Sealed</dt><dd>${l.offers_sealed?peso(l.price_sealed):"Not offered"}</dd>
         <dt>Ownership</dt><dd>${l.ownership==="client"?"Client's design, permission confirmed":l.ownership==="original"?"Original design":"Not stated"}</dd>
-        <dt>Signatories</dt><dd>${(l.listing_signers||[]).map(s=>`${esc(SLOTNAME[s.discipline])}: ${esc(s.name)} (PRC ${esc(s.prc_no)})`).join("<br>")||"None"}</dd>
+        <dt>Prepared by</dt><dd>${esc(l.sellers?.shop_name||"")}, ${esc(l.sellers?.profession||"")}, PRC No. ${esc(l.sellers?.prc_no||"")}</dd>
         ${l.description?`<dt>Description</dt><dd>${esc(l.description)}</dd>`:""}</dl>
       <div class="slots" style="margin-top:12px">${(l.listing_files||[]).sort((a,b)=>Object.keys(SLOTNAME).indexOf(a.slot)-Object.keys(SLOTNAME).indexOf(b.slot)).map(f=>`<div class="slot"><span class="code">${f.slot}</span><div class="nm"><b>${SLOTNAME[f.slot]}</b><small>${esc(f.file_name)} · ${(f.size_bytes/1048576).toFixed(1)} MB</small></div><button type="button" class="btn sm ghost" data-open="${f.bucket}|${esc(f.path)}">Open</button></div>`).join("")}</div>
       ${decisionBox("listing",l.id,CHECKS_LISTING,sOk,sOk?"":"Approve the seller's shop first.")}</div>`;}).join(""):`<div class="empty">No listings waiting for review.</div>`}
