@@ -8,7 +8,7 @@ const SITE = "https://housedesign.ph";
 const SB_URL = "https://zlvekoinutpgzgfiantf.supabase.co";
 const SB_KEY = "sb_publishable_NKPdvJ8Ay8FFTTVJ51tyDg_7H9HHDEq"; // public key; the database rules decide what it can read
 const OUT = "_site";
-const ASSETS = ["favicon.svg", "apple-touch-icon.png", "og-image.png", "CNAME", ".nojekyll"];
+const ASSETS = ["favicon.svg", "apple-touch-icon.png", "og-image.png", "gcash-qr.png", "CNAME", ".nojekyll"];
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const peso = n => "₱" + Math.round(n).toLocaleString("en-PH");

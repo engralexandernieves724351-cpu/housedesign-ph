@@ -1264,7 +1264,7 @@ let PAYCFG=null;
 function ckSave(){try{localStorage.setItem("hd-ck",JSON.stringify({slug:CK.slug,tier:CK.tier,order:CK.orderId,pending:CK.pending}));}catch(_){}}
 try{const v=JSON.parse(localStorage.getItem("hd-ck")||"null");if(v){CK.slug=v.slug||"";CK.tier=v.tier==="sealed"?"sealed":"complete";CK.orderId=v.order||null;CK.pending=!!v.pending;}}catch(_){}
 async function loadPayCfg(){if(PAYCFG)return PAYCFG;const {data}=await sb.from("site_settings").select("value").eq("key","gcash").maybeSingle();PAYCFG=data?.value||{};return PAYCFG;}
-const qrURL=p=>p?sb.storage.from("site-assets").getPublicUrl(p).data.publicUrl:"";
+const qrURL=p=>!p?"":p.startsWith("/")?p:sb.storage.from("site-assets").getPublicUrl(p).data.publicUrl;
 const OSTAT={awaiting_payment:["Waiting for payment","wait"],submitted:["Checking payment","wait"],paid:["Paid","ok"],rejected:["Payment not confirmed","bad"],shipped:["Shipped by LBC","ok"],cancelled:["Cancelled","bad"]};
 function startCheckout(p,tier){Object.assign(CK,{slug:p.slug,tier,order:null,orderId:null,pending:true,err:"",busy:""});ckSave();
   if(!ME.user){AUTH_MODE="up";returnTo="checkout";go("sign-in");return;} go("checkout");}
@@ -1298,22 +1298,29 @@ function viewCheckout(){
 function ckPay(){
   const o=CK.order,c=PAYCFG||{},ready=!!(c.number||c.qr_path),p=PLANS.find(x=>x.id===o.listing_id);
   if(["paid","shipped"].includes(o.status)) return msgPage("This order is paid",`Your files are ready in <a class="lnk" href="/orders">My orders</a>.`);
-  return `<section><div class="wrap ck"><div><span class="eyebrow">Checkout · Step 2 of 2 · Order ${esc(o.order_no)}</span><h1 class="ck-h">Pay by GCash</h1>
+  return `<section><div class="wrap ck"><div><span class="eyebrow">Checkout · Step 2 of 2 · Order ${esc(o.order_no)}</span><h1 class="ck-h">Pay by GCash</h1><p class="muted" style="margin-top:6px">Scan with GCash, or with Maya or any bank app that supports InstaPay QR.</p>
     ${o.status==="rejected"?`<p class="formcard" style="color:var(--err)">We couldn't confirm your last payment${o.admin_note?`: ${esc(o.admin_note)}`:""}. Check the details and send them again.</p>`:""}
     ${o.status==="submitted"?`<p class="formcard">We received your payment details and are checking them. Fix them below only if you made a mistake.</p>`:""}
     <div class="panel">${ready?`<div class="pay">${c.qr_path?`<div class="qr"><img src="${esc(qrURL(c.qr_path))}" alt="GCash QR code for ${esc(c.account_name||"")}"></div>`:""}
       <div><dl class="spec"><dt>Amount</dt><dd><b class="num" style="font-size:1.25rem">${peso(o.amount)}</b></dd><dt>GCash name</dt><dd>${esc(c.account_name||"")}</dd>
       ${c.number?`<dt>GCash number</dt><dd><span class="num">${esc(c.number)}</span> <button type="button" class="lnk" id="copyNum">Copy</button></dd>`:""}<dt>Message</dt><dd class="num">${esc(o.order_no)}</dd></dl>
-      <ol class="pay-steps"><li>Open GCash and ${c.qr_path?"scan the QR code":"send money"}${c.qr_path&&c.number?" or send to the number above":""}.</li><li>Send exactly <b>${peso(o.amount)}</b> and type <b>${esc(o.order_no)}</b> in the message.</li><li>Enter the reference number and upload your receipt screenshot below.</li></ol></div></div>`
+      <ol class="pay-steps"><li>Open GCash (or your bank app) and ${c.qr_path?"scan the QR code":"send money"}${c.qr_path&&c.number?" or send to the number above":""}.</li><li>Send exactly <b>${peso(o.amount)}</b> and type <b>${esc(o.order_no)}</b> in the message.</li><li>Enter the reference number and upload your receipt screenshot below.</li></ol></div></div>`
       :`<p class="note">GCash payment details are being set up. Please check back soon, or message us.</p>`}</div>
     <form class="panel" id="payForm" novalidate>
-      <label class="field"><span>GCash reference number</span><input type="text" id="pay-ref" inputmode="numeric" maxlength="20" value="${esc(o.pay_ref||"")}" placeholder="Ref No. on your GCash receipt"></label>
+      <label class="field"><span>Reference number</span><input type="text" id="pay-ref" inputmode="numeric" maxlength="20" value="${esc(o.pay_ref||"")}" placeholder="Ref No. on your GCash or bank receipt"></label>
       <label class="field" style="margin-top:12px"><span>Receipt screenshot</span><input type="file" id="pay-file" accept="image/jpeg,image/png,image/webp"></label>
       ${o.pay_proof_path?`<p class="hint">A screenshot is already attached. Choose a new one only to replace it.</p>`:""}
       <p class="err-msg" role="alert">${esc(CK.err)}</p>
       <button class="btn" type="submit" ${(!ready||CK.busy)?"disabled":""}>${CK.busy?esc(CK.busy):"Submit payment"}</button>
       <p class="hint" style="margin-top:10px">Your files unlock in My orders once we confirm your payment, usually within a few hours.</p></form></div>
     ${ckSummary(o.listings?.name||p?.name||"",o.tier==="sealed",o.amount,p)}</div></section>`;}
+/* shrink receipt screenshots before upload: max 1600 px, JPEG */
+async function shrinkImage(file,max=1600,q=0.82){
+  try{const bmp=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bmp.width,bmp.height));
+    const c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+    const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,"image/jpeg",q));return b&&b.size<file.size?new File([b],"receipt.jpg",{type:"image/jpeg"}):file;}
+  catch(_){return file;}}
 async function bindCheckout(){
   bindAuthButtons();
   if(!ME.user||!sb||!REAL_LOADED) return;
@@ -1335,17 +1342,19 @@ async function bindCheckout(){
     route();window.scrollTo(0,0);});
   document.getElementById("copyNum")?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText((PAYCFG.number||"").replace(/\s/g,""));toast("GCash number copied.");}catch(_){toast("Copy didn't work. Type the number instead.");}});
   document.getElementById("payForm")?.addEventListener("submit",async e=>{e.preventDefault();
-    const o=CK.order,ref=v("pay-ref").replace(/\s/g,""),f=document.getElementById("pay-file").files[0];
+    const o=CK.order,ref=v("pay-ref").replace(/\s/g,"");let f=document.getElementById("pay-file").files[0];
     if(!/^\d{8,20}$/.test(ref)){CK.err="Enter the reference number from your GCash receipt, digits only.";route();return;}
     if(!f&&!o.pay_proof_path){CK.err="Upload your GCash receipt screenshot.";route();return;}
-    if(f&&f.size>10*1024*1024){CK.err="Use a screenshot under 10 MB.";route();return;}
+    if(f&&f.size>15*1024*1024){CK.err="Use a screenshot under 15 MB.";route();return;}
     CK.err="";CK.busy="Sending…";route();
+    if(f) f=await shrinkImage(f);
     let path=o.pay_proof_path;
     if(f){const ext=(f.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,4)||"jpg";path=`${ME.user.id}/${o.id}-${Date.now()}.${ext}`;
       const {error:ue}=await sb.storage.from("payment-proofs").upload(path,f,{contentType:f.type||"image/jpeg"});
       if(ue){CK.busy="";CK.err="The screenshot didn't upload: "+ue.message;route();return;}}
     const {data,error}=await sb.from("orders").update({pay_ref:ref,pay_proof_path:path}).eq("id",o.id).select("*,listings(name,slug)").single();
     CK.busy="";
+    if(error&&(error.code==="23505"||/already used|duplicate/i.test(error.message||""))){CK.err="This GCash reference number was already used for another order. Check your receipt and enter the reference number for this payment.";route();return;}
     if(error||data.status!=="submitted"){CK.err="That didn't save. "+(error?.message||"Try again.");route();return;}
     Object.assign(CK,{order:null,orderId:null,pending:false,slug:"",err:""});ckSave();RO.orders=null;
     go("orders");toast("Payment sent. We'll confirm it soon, and your files will unlock here.");});
@@ -1875,7 +1884,7 @@ function bindAdmin(){
       const ext=(f.name.split(".").pop()||"png").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,4)||"png",path=`gcash-qr-${Date.now()}.${ext}`;
       const {error:ue}=await sb.storage.from("site-assets").upload(path,f,{contentType:f.type||"image/png"});
       if(ue){b.disabled=false;err.textContent="The QR image didn't upload: "+ue.message;return;}
-      if(qr) sb.storage.from("site-assets").remove([qr]); qr=path;}
+      if(qr&&!qr.startsWith("/")) sb.storage.from("site-assets").remove([qr]); qr=path;}
     const {error}=await sb.from("site_settings").upsert({key:"gcash",value:{account_name:name,number:num,qr_path:qr},updated_at:new Date().toISOString()});
     if(error){b.disabled=false;err.textContent="That didn't save: "+error.message;return;}
     PAYCFG=null;await loadPayCfg();adRender();toast("Payment settings saved.");});
