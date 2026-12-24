@@ -1356,6 +1356,7 @@ async function bindCheckout(){
     CK.busy="";
     if(error&&(error.code==="23505"||/already used|duplicate/i.test(error.message||""))){CK.err="This GCash reference number was already used for another order. Check your receipt and enter the reference number for this payment.";route();return;}
     if(error||data.status!=="submitted"){CK.err="That didn't save. "+(error?.message||"Try again.");route();return;}
+    sb.functions.invoke("notify-new-receipt",{body:{order_id:o.id}}).catch(()=>{});
     Object.assign(CK,{order:null,orderId:null,pending:false,slug:"",err:""});ckSave();RO.orders=null;
     go("orders");toast("Payment sent. We'll confirm it soon, and your files will unlock here.");});
 }
@@ -1728,6 +1729,7 @@ async function loadAdmin(){
     sb.from("waitlist").select("*").order("created_at",{ascending:false}),
     sb.from("orders").select("*,listings(name,slug),sellers(shop_name)").order("created_at",{ascending:false})]);
   PAYCFG=null;await loadPayCfg();
+  {const {data:al}=await sb.from("site_settings").select("value").eq("key","alerts").maybeSingle();RA.alertEmail=al?.value?.email||"nievesconstructionservices@gmail.com";}
   RA.sellers=s.data||[];RA.listings=l.data||[];RA.waitlist=w.data||[];RA.orders=o.data||[];RA.err=[s.error,l.error,w.error,o.error].find(Boolean)?.message||"";
 }
 function viewAdmin(){
@@ -1828,6 +1830,7 @@ function adPayouts(){
   <div class="panel"><h3>GCash payment settings</h3><p class="note">Buyers see these at checkout.</p>
     <div class="fgrid" style="margin-top:12px"><label class="field"><span>GCash account name</span><input type="text" id="gc-name" maxlength="80" value="${esc(c.account_name||"")}"></label>
     <label class="field"><span>GCash number</span><input type="text" id="gc-num" inputmode="tel" maxlength="20" value="${esc(c.number||"")}" placeholder="09XX XXX XXXX"></label>
+    <label class="field full"><span>Send payment alerts to (email)</span><input type="email" id="gc-alert" maxlength="120" value="${esc(RA.alertEmail||"")}" placeholder="nievesconstructionservices@gmail.com"></label>
     <label class="field full"><span>GCash QR code image</span><input type="file" id="gc-qr" accept="image/jpeg,image/png,image/webp"></label></div>
     ${c.qr_path?`<img src="${esc(qrURL(c.qr_path))}" alt="Current GCash QR code" style="width:180px;margin-top:10px;border:1px solid var(--line-2);border-radius:var(--r)">`:`<p class="hint">No QR code uploaded yet. Buyers can't pay until you add a QR code or a number.</p>`}
     <p class="err-msg" role="alert" id="gc-err"></p><button type="button" class="btn sm" id="gc-save">Save payment settings</button></div>`;}
@@ -1885,7 +1888,9 @@ function bindAdmin(){
       const {error:ue}=await sb.storage.from("site-assets").upload(path,f,{contentType:f.type||"image/png"});
       if(ue){b.disabled=false;err.textContent="The QR image didn't upload: "+ue.message;return;}
       if(qr&&!qr.startsWith("/")) sb.storage.from("site-assets").remove([qr]); qr=path;}
-    const {error}=await sb.from("site_settings").upsert({key:"gcash",value:{account_name:name,number:num,qr_path:qr},updated_at:new Date().toISOString()});
+    const alert=document.getElementById("gc-alert").value.trim().toLowerCase();
+    if(alert&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(alert)){b.disabled=false;err.textContent="Enter a valid alert email.";return;}
+    const {error}=await sb.from("site_settings").upsert([{key:"gcash",value:{account_name:name,number:num,qr_path:qr},updated_at:new Date().toISOString()},{key:"alerts",value:{email:alert||"nievesconstructionservices@gmail.com"},updated_at:new Date().toISOString()}]);
     if(error){b.disabled=false;err.textContent="That didn't save: "+error.message;return;}
     PAYCFG=null;await loadPayCfg();adRender();toast("Payment settings saved.");});
   document.getElementById("copyEmails")?.addEventListener("click",async e=>{
