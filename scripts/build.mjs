@@ -51,7 +51,7 @@ async function liveListings() {
 }
 const img = (l, slot) => {
   const f = (l.listing_files || []).find(x => x.kind === "image" && x.slot === slot);
-  return f ? `${SB_URL}/storage/v1/object/public/listing-images/${f.path.split("/").map(encodeURIComponent).join("/")}` : null;
+  return f ? `${SB_URL}/storage/v1/render/image/public/listing-images/${f.path.split("/").map(encodeURIComponent).join("/")}?width=1200&quality=82` : null;
 };
 
 const ROUTES = {

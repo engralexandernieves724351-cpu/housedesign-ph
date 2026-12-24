@@ -669,7 +669,7 @@ function interior(p,room){
 }
 function planViews(p){
   if(p.real){const L=[["R1","Exterior perspective"],["R2","Living and dining"],["R3","Kitchen"],["R4","Bedroom"],["R5","More renders"],["FP","Floor plan, no dimensions"]];
-    const v=L.filter(([k])=>p.images[k]).map(([k,l])=>[l,`<img class="render" src="${esc(p.images[k])}" alt="${l}, ${esc(p.name)}">${wm()}`]);
+    const v=L.filter(([k])=>p.images[k]).map(([k,l])=>[l,`<img class="render" ${imgSet(p,k,"(max-width: 860px) 100vw, 620px")} alt="${l}, ${esc(p.name)}" decoding="async">${wm()}`]);
     return v.length?v:[["Exterior perspective",elevation(p,{w:400,h:260,sheet:true})]];}
   const v=[["Exterior perspective",elevation(p,{w:400,h:260,sheet:true})]];
   if(p.interiors) v.push(["Living and dining",interior(p,"living")],["Kitchen",interior(p,"kitchen")],["Bedroom",interior(p,"bedroom")]);
@@ -1039,7 +1039,10 @@ const SB_KEY="sb_publishable_NKPdvJ8Ay8FFTTVJ51tyDg_7H9HHDEq";
 const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
 const ME={user:null,profile:null,seller:null,ready:false};
 let returnTo="", AUTH_MODE="in", REAL_LOADED=false;
-const imgURL=path=>sb.storage.from("listing-images").getPublicUrl(path).data.publicUrl;
+const imgURL=(path,w)=>sb.storage.from("listing-images").getPublicUrl(path,w?{transform:{width:w,quality:82}}:undefined).data.publicUrl;
+/* resized copies so pictures look crisp and load fast; originals stay in storage */
+const imgSet=(p,k,sizes)=>{const path=p.imgPath&&p.imgPath[k];if(!path)return `src="${esc(p.images[k])}"`;
+  return `src="${esc(imgURL(path,800))}" srcset="${[400,800,1200,1600].map(w=>`${esc(imgURL(path,w))} ${w}w`).join(", ")}" sizes="${sizes}"`;};
 const wm=()=>`<span class="wm" aria-hidden="true">HOUSEDESIGN.PH</span>`;
 const DAY=864e5;
 const fmtD=t=>new Date(t).toLocaleDateString("en-PH",{month:"short",day:"numeric",year:"numeric",timeZone:"Asia/Manila"});
@@ -1078,9 +1081,9 @@ async function loadLive(){
     const s=l.sellers, sid="s-"+s.id;
     if(!shops.has(sid)) shops.set(sid,{id:sid,name:s.shop_name,prof:s.profession,place:s.place,blurb:s.blurb||"",prc:s.prc_no,styles:[],real:true});
     shops.get(sid).styles.push(l.style);
-    const images={};(l.listing_files||[]).filter(f=>f.kind==="image").forEach(f=>images[f.slot]=imgURL(f.path));
+    const images={},imgPath={};(l.listing_files||[]).filter(f=>f.kind==="image").forEach(f=>{images[f.slot]=imgURL(f.path);imgPath[f.slot]=f.path;});
     return {real:true,id:l.id,slug:l.slug,name:l.name,style:l.style,storeys:l.storeys,fa:+l.floor_area,lotW:+l.lot_w,lotD:+l.lot_d,beds:l.beds,baths:l.baths,
-      firewall:l.firewall,desc:l.description||"",t1:l.price_complete,t2:l.offers_sealed?l.price_sealed:0,studio:sid,prio:s.priority||0,images,signers:l.listing_signers||[],
+      firewall:l.firewall,desc:l.description||"",t1:l.price_complete,t2:l.offers_sealed?l.price_sealed:0,studio:sid,prio:s.priority||0,images,imgPath,signers:l.listing_signers||[],
       interiors:["R2","R3","R4"].filter(k=>images[k]).length>=2,roof:"hip",louvres:false,garage:false};
   });
   for(let i=PLANS.length-1;i>=0;i--) if(PLANS[i].real) PLANS.splice(i,1);
@@ -1090,7 +1093,7 @@ async function loadLive(){
   REAL_LOADED=true;
 }
 function art(p,o){
-  if(p.real&&p.images&&p.images.R1) return `<img class="render" src="${esc(p.images.R1)}" alt="Exterior of ${esc(p.name)}" loading="lazy">${wm()}`;
+  if(p.real&&p.images&&p.images.R1) return `<img class="render" ${imgSet(p,"R1","(max-width: 600px) 100vw, (max-width: 1100px) 45vw, 340px")} alt="Exterior of ${esc(p.name)}" loading="lazy" decoding="async">${wm()}`;
   return elevation(p,o);
 }
 
