@@ -517,8 +517,8 @@ table.t td .sub{display:block;font-size:.78rem;color:var(--ink-2)}
       <li><a href="/sell">PRC verification</a></li>
     </ul></div>
     <div><h5>Legal and support</h5><ul>
-      <li><a href="/how-it-works">Refund policy</a></li>
-      <li><span style="color:color-mix(in srgb,var(--band-ink) 55%,transparent)">Terms of service (at launch)</span></li>
+      <li><a href="/refunds">Refund policy</a></li>
+      <li><a href="/terms">Terms of service</a></li>
       <li><a href="/privacy">Privacy policy (RA 10173)</a></li>
       <li><button type="button" class="footbtn" id="cookieSettings">Cookie settings</button></li>
     </ul></div>
@@ -1019,8 +1019,8 @@ function viewHow(){
     <div><h2 style="font-size:2rem">Refunds and protection</h2>
       <ul class="list" style="margin-top:14px">
         <li>${ico.check}<span>A failed or pending payment unlocks nothing, not even the preview files.</span></li>
-        <li>${ico.check}<span>Downloaded plans can't be refunded, except for broken or missing files, which the architect must re-upload.</span></li>
-        <li>${ico.check}<span>For Signed &amp; Sealed orders and custom work, your payment is held until the architect delivers. If they don't deliver on time, you're refunded, minus the payment fee.</span></li>
+        <li>${ico.check}<span>Downloaded plans can't be refunded, except for broken, missing or wrong files that the seller doesn't fix within 7 working days.</span></li>
+        <li>${ico.check}<span>Signed &amp; Sealed sets ship by LBC within 10 working days. If they don't, you can cancel for a full refund. <a class="lnk" href="/refunds">Full refund policy</a></span></li>
         <li>${ico.check}<span>Keep chats and payments on HouseDesign.ph. Deals made outside the platform have no protection.</span></li>
       </ul></div>
   </div></section>`;
@@ -1293,6 +1293,7 @@ function viewCheckout(){
       <label class="field"><span>Lot location</span><input type="text" id="ck-lot" maxlength="200" placeholder="Barangay, city, province"></label>`:""}
       <label class="field full"><span>Note to the architect (optional)</span><input type="text" id="ck-note" maxlength="300"></label></div>
       <p class="err-msg" role="alert">${esc(CK.err)}</p>
+      <p class="hint" style="margin-bottom:12px">By continuing, you agree to our <a class="lnk" href="/terms" target="_blank" rel="noopener">Terms of service</a> and <a class="lnk" href="/refunds" target="_blank" rel="noopener">Refund policy</a>. Each purchase lets you build one house.</p>
       <button class="btn" type="submit" ${CK.busy?"disabled":""}>${CK.busy?esc(CK.busy):"Continue to GCash payment"}</button></form></div>
     ${ckSummary(p.name,sealed,price,p)}</div></section>`;}
 function ckPay(){
@@ -1970,21 +1971,22 @@ function track(ev,data){
 /* ---------- privacy policy ---------- */
 function viewPrivacy(){
   return `<div class="page-head"><div class="wrap"><span class="eyebrow">Privacy policy</span><h1 style="margin-top:10px;font-size:clamp(2.2rem,4.5vw,3.4rem)">How we handle your information</h1>
-    <p>This policy explains what HouseDesign.ph collects, why, and your rights under the Data Privacy Act of 2012 (RA 10173). Last updated ${fmtD("2026-12-23T00:00:00+08:00")}.</p></div></div>
+    <p>This policy explains what HouseDesign.ph collects, why, and your rights under the Data Privacy Act of 2012 (RA 10173). Last updated ${fmtD(POLICY_DATE)}.</p></div></div>
   <section style="padding-top:32px"><div class="wrap prose">
     <h2>Who we are</h2>
     <p>HouseDesign.ph is an online marketplace for house plans. It is operated by Nieves Construction Services, a business registered with the DTI, based in Dasmariñas, Cavite.</p>
     <h2>What we collect</h2>
     <ul>
       <li><b>Account details:</b> your name, email address and password (stored encrypted by our sign-in provider).</li>
-      <li><b>Seller details:</b> shop name, profession, PRC license number, town or city, portfolio link, and the names and PRC numbers of the professionals who sign your plans.</li>
-      <li><b>Listings and files:</b> plan PDFs and pictures you upload. Plan PDFs are kept private and are shown only to our team for review and, once checkout opens, to buyers who pay.</li>
+      <li><b>Seller details:</b> shop name, profession, PRC license number, town or city and portfolio link.</li>
+      <li><b>Orders:</b> your name, mobile number and email; for Signed &amp; Sealed orders, the lot owner's name, lot location and delivery address; and the GCash reference number and receipt screenshot you upload.</li>
+      <li><b>Listings and files:</b> plan PDFs and pictures you upload. Plan PDFs are kept private and are shown only to our team for review and to buyers whose payment we have confirmed.</li>
       <li><b>Waitlist sign-ups:</b> name, email, where you plan to build and lot size, or for architects, PRC number and portfolio link.</li>
       <li><b>Usage data, only if you accept cookies:</b> pages visited, plans viewed, device and approximate location, collected through Google Analytics and the Meta Pixel.</li>
     </ul>
     <h2>Why we use it</h2>
     <ul>
-      <li>To run your account, check seller licenses, review listings and, once checkout opens, deliver purchases and pay sellers.</li>
+      <li>To run your account, check seller licenses, review listings, confirm payments, deliver purchases and pay sellers. For Signed &amp; Sealed orders, we share your lot and delivery details with the seller so they can prepare and ship your set.</li>
       <li>To email you about your account, your listings or the launch you signed up for.</li>
       <li>If you accept cookies: to see which pages and plans people use, and to measure and show our ads on Google, Facebook and Instagram.</li>
     </ul>
@@ -1994,6 +1996,7 @@ function viewPrivacy(){
     <ul>
       <li><b>Supabase</b>, which hosts our database, sign-in and file storage (servers in Singapore).</li>
       <li><b>GitHub Pages</b>, which hosts the website.</li>
+      <li><b>Resend</b>, which sends our emails.</li>
       <li><b>Google and Meta</b>, only for visitors who accept cookies.</li>
       <li><b>GCash</b>, which processes the payments you send us. Receipt screenshots you upload are stored privately and seen only by our team.</li>
       <li>Buyers see a seller's shop name, profession, PRC number and town. We never sell your information.</li>
@@ -2003,12 +2006,125 @@ function viewPrivacy(){
     <h2>Your rights</h2>
     <p>You can ask to see, correct or delete your information, or object to how we use it, by emailing us. You can also file a complaint with the National Privacy Commission (privacy.gov.ph).</p>
     <h2>Contact</h2>
-    <p>Email: <b>nievesconstructionservices@gmail.com</b></p>
+    <p>Email: <b>${CONTACT}</b></p>
+  </div></section>`;
+}
+
+
+const POLICY_DATE="2026-12-25T00:00:00+08:00", CONTACT="hello@housedesign.ph";
+function viewTerms(){
+  return `<div class="page-head"><div class="wrap"><span class="eyebrow">Terms of service</span><h1 style="margin-top:10px;font-size:clamp(2.2rem,4.5vw,3.4rem)">The rules for buying and selling plans</h1>
+    <p>These terms apply to everyone who uses HouseDesign.ph. By creating an account, buying or listing a plan, you agree to them. Last updated ${fmtD(POLICY_DATE)}.</p></div></div>
+  <section style="padding-top:32px"><div class="wrap prose">
+    <h2>1. Who we are</h2>
+    <p>HouseDesign.ph is an online marketplace where PRC-licensed architects and civil engineers sell ready house plans. It is operated by Nieves Construction Services, a business registered with the DTI, based in Dasmariñas, Cavite. HouseDesign.ph does not itself design buildings or provide architectural or engineering services.</p>
+
+    <h2>2. Accounts</h2>
+    <ul>
+      <li>You need an account to buy or sell. Give your real name and a working email and mobile number.</li>
+      <li>Keep your password private. You are responsible for what happens under your account.</li>
+      <li>We may suspend or close accounts used for fraud, fake payments, copied plans or abuse.</li>
+    </ul>
+
+    <h2>3. For buyers</h2>
+    <h3>What you get</h3>
+    <ul>
+      <li><b>Complete Plans:</b> the architectural, structural, electrical and plumbing plan sets as separate PDFs, plus the renders shown on the listing, downloadable from My orders.</li>
+      <li><b>Signed &amp; Sealed:</b> everything in Complete Plans, plus a hard copy signed and sealed by the right licensed professionals for each discipline, shipped by LBC. Shipping is included in the price.</li>
+    </ul>
+    <h3>Your licence to use the plans</h3>
+    <ul>
+      <li>Each purchase lets you build <b>one house on one lot</b> from the plans.</li>
+      <li>You may print and share the plans with your contractor, engineer and the building official for that one house.</li>
+      <li>You may not resell, publish, share online or reuse the plans for another house or lot. The design stays the property of the seller.</li>
+    </ul>
+    <h3>Paying</h3>
+    <ul>
+      <li>Payment is by GCash (or any bank app that supports InstaPay QR) to the account shown at checkout. Send the exact amount and upload your receipt and reference number.</li>
+      <li>Your order is confirmed only after we check the payment against our GCash records. Files unlock in My orders once it is confirmed.</li>
+      <li>Wrong, incomplete or fake receipts are rejected. A reference number can be used for one order only.</li>
+    </ul>
+    <h3>Signed &amp; Sealed orders</h3>
+    <ul>
+      <li>At checkout you give the lot owner's name, lot location and an LBC delivery address. Make sure they are correct; the sealed set is prepared from these details.</li>
+      <li>The seller ships the sealed set within <b>10 working days</b> after your payment is confirmed and posts the LBC tracking number in My orders.</li>
+    </ul>
+    <h3>Before you build</h3>
+    <p>Plans are ready-made and are prepared without visiting your lot. Soil, wind and seismic conditions and local rules vary. Have the plans reviewed for your lot and city by your own licensed professional, and secure your building permit under the National Building Code (PD 1096), before construction.</p>
+
+    <h2>4. For sellers</h2>
+    <ul>
+      <li>Only PRC-licensed architects and civil engineers may sell. We check your PRC license before your shop opens, and you must keep it active.</li>
+      <li>You must own the design you list, or have your client's written permission to sell it, and show proof if asked.</li>
+      <li>You are responsible for your plans: that they follow NSCP 2015 and the National Building Code (PD 1096) and match the listing.</li>
+      <li><b>Commission:</b> HouseDesign.ph keeps 20% of every sale. You receive 80%, sent by GCash or bank every Monday for orders that are ready for payout.</li>
+      <li><b>Signed &amp; Sealed:</b> you have each discipline signed and sealed by the right licensed professional and ship the set by LBC within 10 working days, then post the tracking number. Your payout for that order is released after the tracking number is posted.</li>
+      <li>If a buyer reports broken, missing or wrong files, you fix or re-upload them within 7 working days.</li>
+      <li>If an order is refunded under our <a href="/refunds">Refund policy</a> because of your files or a missed delivery, no payout is due for it, and any payout already sent for it will be deducted from your next payout.</li>
+      <li>We review every listing and may refuse, pause or remove listings and shops that break these terms.</li>
+    </ul>
+
+    <h2>5. Our role and responsibility</h2>
+    <ul>
+      <li>We run the website, check seller licenses, review listings, confirm payments and pass the seller's share to them.</li>
+      <li>Each plan is the work and professional responsibility of the licensed seller who lists it. We are not liable for design errors, permit decisions or construction problems arising from a plan, to the extent the law allows.</li>
+      <li>If we are found liable for anything, our liability is limited to the amount you paid for the order concerned.</li>
+    </ul>
+
+    <h2>6. Refunds and cancellations</h2>
+    <p>See our <a href="/refunds">Refund policy</a>.</p>
+
+    <h2>7. Privacy</h2>
+    <p>How we handle your information is explained in our <a href="/privacy">Privacy policy</a>.</p>
+
+    <h2>8. Changes</h2>
+    <p>We may update these terms. The date at the top shows the latest version. Orders already paid follow the terms in place when you paid.</p>
+
+    <h2>9. Governing law</h2>
+    <p>These terms are governed by the laws of the Philippines. Any dispute will be filed in the proper courts of Cavite.</p>
+
+    <h2>10. Contact</h2>
+    <p>Email: <b>${CONTACT}</b></p>
+  </div></section>`;
+}
+function viewRefunds(){
+  return `<div class="page-head"><div class="wrap"><span class="eyebrow">Refund policy</span><h1 style="margin-top:10px;font-size:clamp(2.2rem,4.5vw,3.4rem)">Refunds and cancellations</h1>
+    <p>Digital plans can't be returned once downloaded, so refunds are limited to the cases below. Last updated ${fmtD(POLICY_DATE)}.</p></div></div>
+  <section style="padding-top:32px"><div class="wrap prose">
+    <h2>Before your payment is confirmed</h2>
+    <ul>
+      <li><b>Not paid yet:</b> you can simply leave the order. Unpaid orders are not charged and can be ignored.</li>
+      <li><b>Paid, waiting for confirmation:</b> you can cancel by emailing us with your order number before we confirm your payment. We refund the full amount.</li>
+    </ul>
+    <h2>Complete Plans</h2>
+    <ul>
+      <li>Once your payment is confirmed and the files are unlocked, the order can't be refunded or cancelled.</li>
+      <li><b>Exception, broken, missing or wrong files:</b> if a file won't open, a discipline is missing, or the files don't match the plan you bought, tell us within 14 days of your payment being confirmed. The seller has <b>7 working days</b> to fix or re-upload the files. If they don't, you get a full refund.</li>
+    </ul>
+    <h2>Signed &amp; Sealed</h2>
+    <ul>
+      <li>The seller ships the sealed set by LBC within <b>10 working days</b> after your payment is confirmed.</li>
+      <li><b>Late delivery:</b> if there is no LBC tracking number after 10 working days, you can cancel for a <b>full refund</b>.</li>
+      <li>After the set has shipped, it can't be refunded, except if it arrives incomplete or doesn't match the plan you bought. Tell us within 7 days of receiving it. The seller has 7 working days to send what's missing or correct it; if they don't, you get a full refund.</li>
+      <li>Wrong lot owner, lot location or delivery address given at checkout is not grounds for a refund, so check these before you pay. Contact us right away if you made a mistake; we'll try to correct it before the seller prepares the set.</li>
+    </ul>
+    <h2>Payment mistakes</h2>
+    <ul>
+      <li><b>Paid twice or paid too much:</b> we refund the extra amount.</li>
+      <li><b>Paid too little:</b> we'll ask you to send the balance, or refund what you sent if you'd rather cancel.</li>
+    </ul>
+    <h2>How to ask for a refund</h2>
+    <ol>
+      <li>Email <b>${CONTACT}</b> with your order number (like HD-1001) and what went wrong. Attach screenshots if a file is broken.</li>
+      <li>We reply within 2 working days.</li>
+      <li>Approved refunds are sent to the GCash account you paid from within <b>7 working days</b>.</li>
+    </ol>
+    <p>These rules don't take away any rights you have under the Consumer Act of the Philippines (RA 7394). See also our <a href="/terms">Terms of service</a>.</p>
   </div></section>`;
 }
 
 /* ---------- router ---------- */
-const ROUTES=["browse","how-it-works","sell","waitlist","seller-center","admin","sign-in","reset-password","privacy","checkout","orders"];
+const ROUTES=["browse","how-it-works","sell","waitlist","seller-center","admin","sign-in","reset-password","privacy","terms","refunds","checkout","orders"];
 const PRIVATE_ROUTES=["seller-center","admin","sign-in","reset-password","checkout","orders"];
 function curRoute(){
   const p=location.pathname.replace(/\/+$/,"")||"/";
@@ -2026,6 +2142,8 @@ const ROUTE_META={
   sell:["Sell Your House Plans | HouseDesign.ph","PRC-licensed architects and civil engineers: open a shop, list complete plan sets, set your own prices and get paid every Monday."],
   waitlist:["Join the Waitlist | HouseDesign.ph","Get a launch discount on your first house plan, or apply as one of the first 50 Pioneer Sellers."],
   privacy:["Privacy Policy | HouseDesign.ph","How HouseDesign.ph collects, uses and protects your personal information under the Data Privacy Act of 2012 (RA 10173)."],
+  terms:["Terms of Service | HouseDesign.ph","The rules for buying and selling house plans on HouseDesign.ph: licence to build one house, GCash payments, seller duties and commission."],
+  refunds:["Refund Policy | HouseDesign.ph","When you can get a refund or cancel a house plan order on HouseDesign.ph, and how to ask."],
   checkout:["Checkout | HouseDesign.ph","Pay for your house plan by GCash."],
   orders:["My orders | HouseDesign.ph","Your HouseDesign.ph orders and plan downloads."],
   notfound:["Page not found | HouseDesign.ph","This page doesn't exist."]
@@ -2054,8 +2172,8 @@ function route(){
     else h="notfound";}
   if(!html){
     nav=h.startsWith("plan-")?"notfound":h;
-    html={home:viewHome,browse:viewBrowse,"how-it-works":viewHow,sell:viewSell,waitlist:viewWaitlist,"seller-center":viewSeller,admin:viewAdmin,"sign-in":viewSignIn,"reset-password":viewReset,privacy:viewPrivacy,checkout:viewCheckout,orders:viewOrders,notfound:()=>msgPage("Page not found","This page doesn't exist or was moved. <a href=\"/browse\">Browse house plans</a> instead.")}[nav]();
-    after={home:bindHome,browse:bindBrowse,"how-it-works":()=>{},sell:bindForms,waitlist:bindForms,"seller-center":bindSeller,admin:bindAdmin,"sign-in":bindSignIn,"reset-password":bindReset,privacy:()=>{},checkout:bindCheckout,orders:bindOrders,notfound:()=>{}}[nav];
+    html={home:viewHome,browse:viewBrowse,"how-it-works":viewHow,sell:viewSell,waitlist:viewWaitlist,"seller-center":viewSeller,admin:viewAdmin,"sign-in":viewSignIn,"reset-password":viewReset,privacy:viewPrivacy,terms:viewTerms,refunds:viewRefunds,checkout:viewCheckout,orders:viewOrders,notfound:()=>msgPage("Page not found","This page doesn't exist or was moved. <a href=\"/browse\">Browse house plans</a> instead.")}[nav]();
+    after={home:bindHome,browse:bindBrowse,"how-it-works":()=>{},sell:bindForms,waitlist:bindForms,"seller-center":bindSeller,admin:bindAdmin,"sign-in":bindSignIn,"reset-password":bindReset,privacy:()=>{},terms:()=>{},refunds:()=>{},checkout:bindCheckout,orders:bindOrders,notfound:()=>{}}[nav];
     const meta=ROUTE_META[nav]||["HouseDesign.ph","House plans from PRC-licensed Filipino architects."];
     setMeta(meta[0],meta[1],pathOf(nav==="notfound"?"home":nav),PRIVATE_ROUTES.includes(nav)||nav==="notfound"?"noindex,nofollow":"index,follow");
   }

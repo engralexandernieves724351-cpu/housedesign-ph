@@ -56,9 +56,11 @@ const img = (l, slot) => {
 
 const ROUTES = {
   browse: ["Browse House Plans by Lot Size | HouseDesign.ph", "Find a house plan that fits your lot. Filter complete plan sets from PRC-licensed architects by lot width and depth, style, storeys and bedrooms."],
-  "how-it-works": ["How Buying a House Plan Works | HouseDesign.ph", "Preview every sheet, pay through PayMongo, and download your complete plan set right away, or order a signed and sealed copy delivered by LBC."],
+  "how-it-works": ["How Buying a House Plan Works | HouseDesign.ph", "Preview every sheet, pay by GCash, and download your complete plan set once payment is confirmed, or order a signed and sealed copy delivered by LBC."],
   sell: ["Sell Your House Plans | HouseDesign.ph", "PRC-licensed architects and civil engineers: open a shop, list complete plan sets, set your own prices and get paid every Monday."],
   waitlist: ["Join the Waitlist | HouseDesign.ph", "Get a launch discount on your first house plan, or apply as one of the first 50 Pioneer Sellers."],
+  terms: ["Terms of Service | HouseDesign.ph", "The rules for buying and selling house plans on HouseDesign.ph: licence to build one house, GCash payments, seller duties and commission."],
+  refunds: ["Refund Policy | HouseDesign.ph", "When you can get a refund or cancel a house plan order on HouseDesign.ph, and how to ask."],
   privacy: ["Privacy Policy | HouseDesign.ph", "How HouseDesign.ph collects, uses and protects your personal information under the Data Privacy Act of 2012 (RA 10173)."],
 };
 const PRIVATE = { "seller-center": "Seller Center | HouseDesign.ph", admin: "Admin | HouseDesign.ph", "sign-in": "Sign in | HouseDesign.ph", "reset-password": "Reset password | HouseDesign.ph", checkout: "Checkout | HouseDesign.ph", orders: "My orders | HouseDesign.ph" };
