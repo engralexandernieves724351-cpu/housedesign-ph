@@ -737,7 +737,7 @@ function viewHome(){
       </form>
     </div>
     <div class="sheet hero-sheet"><div class="frame">${hero.real?`<a class="hero-pic" href="/plans/${hero.slug}" aria-label="View ${esc(hero.name)}"><img class="render" ${imgSet(hero,"R1","(max-width: 900px) 100vw, 620px")} alt="Exterior of ${esc(hero.name)}" fetchpriority="high" decoding="async">${wm()}</a>`:elevation(hero,{w:520,h:330,sheet:true})}
-      ${hero.real?`<div class="tblock"><div><span>Project</span><b><a href="/plans/${hero.slug}" style="color:inherit;text-decoration:none">${esc(hero.name)}</a></b></div><div><span>Lot</span><b class="num">${hero.lotW} × ${hero.lotD} m</b></div><div><span>From</span><b class="num">${peso(hero.t1)}</b></div><div><span>Status</span><b>PRC-Verified</b></div></div>`
+      ${hero.real?`<div class="tblock"><div><span>Project</span><b><a href="/plans/${hero.slug}" style="color:inherit;text-decoration:none">${esc(hero.name)}</a></b></div><div><span>Lot</span><b class="num">${hero.lotW} × ${hero.lotD} m</b></div><div><span>From</span><b class="num">${peso(hero.t1)}</b></div><div><span>Status</span><b>Verified</b></div></div>`
       :`<div class="tblock"><div><span>Project</span><b>${esc(hero.name)}</b></div><div><span>Sheet</span><b>A-3</b></div><div><span>Lot</span><b class="num">${hero.lotW} × ${hero.lotD} m</b></div><div><span>Status</span><b>Sample</b></div></div>`}
     </div></div>
   </div></section>
