@@ -151,6 +151,7 @@ section{padding-block:72px}
 .hero-pic{display:block;position:relative;aspect-ratio:520/330;overflow:hidden;background:var(--line)}
 .hero-pic img.render{position:absolute;inset:0}
 .hero-pic:hover img.render{opacity:.94}
+img.render{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .tblock{display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr;border-top:1px solid var(--line-2);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase}
 .tblock div{padding:6px 8px;border-left:1px solid var(--line-2);min-width:0}
 .tblock div:first-child{border-left:0}
@@ -715,7 +716,7 @@ function interior(p,room){
 }
 function planViews(p){
   if(p.real){const L=[["R1","Exterior perspective"],["R2","Living and dining"],["R3","Kitchen"],["R4","Bedroom"],["R5","More renders"],["FP","Floor plan, no dimensions"]];
-    const v=L.filter(([k])=>p.images[k]).map(([k,l])=>[l,`<img class="render" ${imgSet(p,k,"(max-width: 860px) 100vw, 620px")} alt="${l}, ${esc(p.name)}" decoding="async">${wm()}`]);
+    const v=L.filter(([k])=>p.images[k]).map(([k,l])=>[l,`<img class="render" ${imgSet(p,k,"(max-width: 860px) 100vw, 620px")} alt="${l}, ${esc(p.name)}" decoding="async" draggable="false">`]);
     return v.length?v:[["Exterior perspective",elevation(p,{w:400,h:260,sheet:true})]];}
   const v=[["Exterior perspective",elevation(p,{w:400,h:260,sheet:true})]];
   if(p.interiors) v.push(["Living and dining",interior(p,"living")],["Kitchen",interior(p,"kitchen")],["Bedroom",interior(p,"bedroom")]);
@@ -779,7 +780,7 @@ function viewHome(){
         <button class="btn" type="submit">Explore plans</button>
       </form>
     </div>
-    <div class="sheet hero-sheet"><div class="frame">${hero.real?`<a class="hero-pic" href="/plans/${hero.slug}" aria-label="View ${esc(hero.name)}"><img class="render" ${imgSet(hero,"R1","(max-width: 900px) 100vw, 620px")} alt="Exterior of ${esc(hero.name)}" fetchpriority="high" decoding="async">${wm()}</a>`:elevation(hero,{w:520,h:330,sheet:true})}
+    <div class="sheet hero-sheet"><div class="frame">${hero.real?`<a class="hero-pic" href="/plans/${hero.slug}" aria-label="View ${esc(hero.name)}"><img class="render" ${imgSet(hero,"R1","(max-width: 900px) 100vw, 620px")} alt="Exterior of ${esc(hero.name)}" fetchpriority="high" decoding="async" draggable="false"></a>`:elevation(hero,{w:520,h:330,sheet:true})}
       ${hero.real?`<div class="tblock"><div><span>Project</span><b><a href="/plans/${hero.slug}" style="color:inherit;text-decoration:none">${esc(hero.name)}</a></b></div><div><span>Lot</span><b class="num">${hero.lotW} × ${hero.lotD} m</b></div><div><span>From</span><b class="num">${peso(hero.t1)}</b></div><div><span>Status</span><b>Verified</b></div></div>`
       :`<div class="tblock"><div><span>Project</span><b>${esc(hero.name)}</b></div><div><span>Sheet</span><b>A-3</b></div><div><span>Lot</span><b class="num">${hero.lotW} × ${hero.lotD} m</b></div><div><span>Status</span><b>Sample</b></div></div>`}
     </div></div>
@@ -1102,6 +1103,25 @@ const imgURL=(path,w)=>sb.storage.from("listing-images").getPublicUrl(path,w?{tr
 const imgSet=(p,k,sizes)=>{const path=p.imgPath&&p.imgPath[k];if(!path)return `src="${esc(p.images[k])}"`;
   return `src="${esc(imgURL(path,800))}" srcset="${[400,800,1200,1600].map(w=>`${esc(imgURL(path,w))} ${w}w`).join(", ")}" sizes="${sizes}"`;};
 const wm=()=>`<span class="wm" aria-hidden="true">HOUSEDESIGN.PH</span>`;
+/* public web copy of a render: max 1600 px, watermark printed into the image. Original goes to private storage. */
+async function makeWebCopy(file,shop){
+  const bmp=await createImageBitmap(file);const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+  const W=Math.round(bmp.width*k),H=Math.round(bmp.height*k);
+  const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,W,H);x.drawImage(bmp,0,0,W,H);
+  const fs=Math.max(18,Math.round(Math.min(W,H)/14));
+  x.save();x.translate(W/2,H/2);x.rotate(-Math.PI/7);
+  x.font=`600 ${fs}px Georgia, "Times New Roman", serif`;x.textAlign="center";x.textBaseline="middle";
+  x.fillStyle="rgba(255,255,255,0.20)";x.strokeStyle="rgba(0,0,0,0.09)";x.lineWidth=Math.max(1,fs/28);
+  const t="HOUSEDESIGN.PH",tw=x.measureText(t).width+fs*3,th=fs*4.2,R=Math.hypot(W,H);
+  for(let yy=-R;yy<R;yy+=th){const off=(Math.abs(Math.round(yy/th))%2)*tw/2;for(let xx=-R;xx<R;xx+=tw){x.strokeText(t,xx+off,yy);x.fillText(t,xx+off,yy);}}
+  x.restore();
+  const ls=Math.max(12,Math.round(W/70)),lab=`HOUSEDESIGN.PH${shop?"  ·  "+shop:""}`;
+  x.font=`600 ${ls}px Arial, sans-serif`;const lw=x.measureText(lab).width,pad=ls*.7;
+  x.fillStyle="rgba(20,18,16,0.62)";x.fillRect(W-lw-pad*2-ls,H-ls*2.4-ls*.8,lw+pad*2,ls*2.4);
+  x.fillStyle="#fff";x.textAlign="left";x.textBaseline="middle";x.fillText(lab,W-lw-pad-ls,H-ls*1.2-ls*.8);
+  return await new Promise(r=>c.toBlob(r,"image/jpeg",0.86));
+}
 const DAY=864e5;
 const fmtD=t=>new Date(t).toLocaleDateString("en-PH",{month:"short",day:"numeric",year:"numeric",timeZone:"Asia/Manila"});
 const keep=price=>price*0.97*0.8;
@@ -1151,7 +1171,7 @@ async function loadLive(){
   REAL_LOADED=true;
 }
 function art(p,o){
-  if(p.real&&p.images&&p.images.R1) return `<img class="render" ${imgSet(p,"R1","(max-width: 600px) 100vw, (max-width: 1100px) 45vw, 340px")} alt="Exterior of ${esc(p.name)}" loading="lazy" decoding="async">${wm()}`;
+  if(p.real&&p.images&&p.images.R1) return `<img class="render" ${imgSet(p,"R1","(max-width: 600px) 100vw, (max-width: 1100px) 45vw, 340px")} alt="Exterior of ${esc(p.name)}" loading="lazy" decoding="async" draggable="false">`;
   return elevation(p,o);
 }
 
@@ -1365,7 +1385,7 @@ async function loadOrders(){
   const {data}=await sb.from("orders").select("*,listings(name,slug)").eq("buyer_id",ME.user.id).order("created_at",{ascending:false});
   RO.orders=data||[];RO.files={};
   const ids=[...new Set(RO.orders.filter(o=>["paid","shipped"].includes(o.status)).map(o=>o.listing_id))];
-  if(ids.length){const {data:f}=await sb.from("listing_files").select("listing_id,slot,kind,path,file_name").in("listing_id",ids);
+  if(ids.length){const {data:f}=await sb.from("listing_files").select("listing_id,slot,kind,path,orig_path,file_name").in("listing_id",ids);
     const ord=Object.keys(SLOTNAME);(f||[]).sort((a,b)=>ord.indexOf(a.slot)-ord.indexOf(b.slot)).forEach(x=>(RO.files[x.listing_id]=RO.files[x.listing_id]||[]).push(x));}
 }
 function viewOrders(){
@@ -1379,7 +1399,7 @@ function viewOrders(){
         ${o.status==="awaiting_payment"?`<p class="note" style="margin-top:8px">Pay by GCash to get your plans.</p><button type="button" class="btn sm" style="margin-top:8px" data-pay="${o.id}">Pay now</button>`:""}
         ${o.status==="rejected"?`<p class="note" style="margin-top:8px;color:var(--err)">We couldn't confirm your payment${o.admin_note?`: ${esc(o.admin_note)}`:""}.</p><button type="button" class="btn sm" style="margin-top:8px" data-pay="${o.id}">Send payment details again</button>`:""}
         ${o.status==="submitted"?`<p class="note" style="margin-top:8px">We're checking your GCash payment (Ref ${esc(o.pay_ref||"")}). Your files unlock here once it's confirmed.</p>`:""}
-        ${["paid","shipped"].includes(o.status)?`<h4 style="margin-top:14px">Your files</h4><div class="slots" style="margin-top:8px">${files.map(f=>`<div class="slot"><span class="code">${esc(f.slot)}</span><div class="nm"><b>${esc(SLOTNAME[f.slot]||f.slot)}</b><small>${esc(f.file_name||"")}</small></div><button type="button" class="btn sm ghost" data-dl="${esc(f.kind)}|${esc(f.path)}">Download</button></div>`).join("")||`<p class="note">No files found. Message us and we'll sort it out.</p>`}</div>`:""}
+        ${["paid","shipped"].includes(o.status)?`<h4 style="margin-top:14px">Your files</h4><div class="slots" style="margin-top:8px">${files.map(f=>`<div class="slot"><span class="code">${esc(f.slot)}</span><div class="nm"><b>${esc(SLOTNAME[f.slot]||f.slot)}</b><small>${esc(f.file_name||"")}</small></div><button type="button" class="btn sm ghost" data-dl="${esc(f.kind)}|${esc(f.kind==="image"&&f.orig_path?f.orig_path:f.path)}|${f.kind==="image"&&f.orig_path?"orig":""}">Download</button></div>`).join("")||`<p class="note">No files found. Message us and we'll sort it out.</p>`}</div>`:""}
         ${o.tier==="sealed"&&o.status==="paid"?`<p class="note" style="margin-top:10px">The architect is preparing your signed and sealed copy. The LBC tracking number appears here once it ships.</p>`:""}
         ${o.status==="shipped"?`<p style="margin-top:10px"><b>LBC tracking number:</b> <span class="num">${esc(o.tracking_no||"")}</span></p>`:""}</div>`;}).join("")
       :`<div class="empty" style="margin-top:18px">No orders yet. <a class="lnk" href="/browse">Browse plans</a></div>`}</div></section>`;}
@@ -1389,10 +1409,10 @@ function bindOrders(){
   if(!RO.orders){loadOrders().then(()=>{if(curRoute()==="orders")route();});return;}
   document.querySelectorAll("[data-pay]").forEach(b=>b.addEventListener("click",()=>{const o=RO.orders.find(x=>x.id===b.dataset.pay);
     Object.assign(CK,{order:o,orderId:o.id,slug:o.listings?.slug||"",tier:o.tier,pending:false,err:"",busy:""});ckSave();go("checkout");}));
-  document.querySelectorAll("[data-dl]").forEach(b=>b.addEventListener("click",async()=>{const [kind,path]=b.dataset.dl.split("|");
-    if(kind==="image"){window.open(imgURL(path),"_blank","noopener");return;}
+  document.querySelectorAll("[data-dl]").forEach(b=>b.addEventListener("click",async()=>{const [kind,path,orig]=b.dataset.dl.split("|");
+    if(kind==="image"&&!orig){window.open(imgURL(path),"_blank","noopener");return;}
     const w=window.open("","_blank");
-    const {data,error}=await sb.storage.from("plan-files").createSignedUrl(path,300,{download:true});
+    const {data,error}=await sb.storage.from(kind==="image"?"listing-originals":"plan-files").createSignedUrl(path,300,{download:true});
     if(error||!data){w?.close();toast("That file couldn't be opened: "+(error?.message||""));return;}
     if(w) w.location=data.signedUrl; else location.href=data.signedUrl;}));
 }
@@ -1400,7 +1420,7 @@ function bindOrders(){
 const RS={tab:"overview",step:0,draft:null,err:"",listings:null,orders:null,busy:"",del:null};
 const sellerPill=()=>({approved:["PRC-Verified","ok"],pending:["Being checked","wait"],info:["More info needed","bad"],rejected:["Not approved","bad"]})[ME.seller.status];
 async function loadMyListings(){
-  const {data,error}=await sb.from("listings").select("*,listing_files(slot,kind,path,file_name,size_bytes),listing_signers(*)").eq("seller_id",ME.seller.id).order("updated_at",{ascending:false});
+  const {data,error}=await sb.from("listings").select("*,listing_files(slot,kind,path,orig_path,file_name,size_bytes),listing_signers(*)").eq("seller_id",ME.seller.id).order("updated_at",{ascending:false});
   RS.listings=error?[]:data;
   const o=await sb.from("orders").select("*,listings(name,slug)").eq("seller_id",ME.seller.id).order("created_at",{ascending:false});
   RS.orders=o.error?[]:o.data;
@@ -1505,7 +1525,7 @@ function newDraft(){return {id:null,status:"draft",name:"",style:"",storeys:"2",
 function draftFrom(l){const d=newDraft();
   Object.assign(d,{id:l.id,status:l.status,name:l.name,style:l.style,storeys:String(l.storeys),fa:String(l.floor_area),lotW:String(l.lot_w),lotD:String(l.lot_d),beds:String(l.beds),baths:String(l.baths),
     firewall:l.firewall,desc:l.description||"",t1:String(l.price_complete),offerT2:l.offers_sealed,t2:l.price_sealed?String(l.price_sealed):"",own:l.ownership||"",perm:l.client_permission,resp:false});
-  (l.listing_files||[]).forEach(f=>d.files[f.slot]={name:f.file_name,size:f.size_bytes,path:f.path,existing:true});
+  (l.listing_files||[]).forEach(f=>d.files[f.slot]={name:f.file_name,size:f.size_bytes,path:f.path,orig_path:f.orig_path,existing:true});
   (l.listing_signers||[]).forEach(s=>d.signers[s.discipline]={name:s.name,prc:s.prc_no,self:s.is_self});
   return d;}
 const selfName=()=>ME.profile?.full_name||ME.seller.shop_name;
@@ -1613,13 +1633,25 @@ async function saveListing(submit){
       i++;say(`Uploading ${i} of ${todo.length}: ${f.name}`);
       const img=IMG_SLOTS.includes(slot),bucket=img?"listing-images":"plan-files";
       const ext=(f.name.split(".").pop()||(img?"jpg":"pdf")).toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5)||(img?"jpg":"pdf");
-      const path=`${uid}/${id}/${slot}-${Date.now()}.${ext}`;
-      const {error:ue}=await sb.storage.from(bucket).upload(path,f.file,{contentType:f.file.type||(img?"image/jpeg":"application/pdf"),upsert:false});
-      if(ue)throw ue;
-      const {error:fe}=await sb.from("listing_files").upsert({listing_id:id,slot,kind:img?"image":"plan",bucket,path,file_name:f.name.slice(0,200),size_bytes:f.size},{onConflict:"listing_id,slot"});
+      const ts=Date.now(),path=img?`${uid}/${id}/${slot}-${ts}.jpg`:`${uid}/${id}/${slot}-${ts}.${ext}`;
+      let orig=null;
+      if(img){
+        orig=`${uid}/${id}/${slot}-${ts}.${ext}`;
+        const {error:oe}=await sb.storage.from("listing-originals").upload(orig,f.file,{contentType:f.file.type||"image/jpeg",upsert:false});
+        if(oe)throw oe;
+        say(`Adding watermark ${i} of ${todo.length}: ${f.name}`);
+        const web=await makeWebCopy(f.file,ME.seller?.shop_name||"");
+        const {error:ue}=await sb.storage.from("listing-images").upload(path,web,{contentType:"image/jpeg",upsert:false});
+        if(ue)throw ue;
+      }else{
+        const {error:ue}=await sb.storage.from(bucket).upload(path,f.file,{contentType:f.file.type||"application/pdf",upsert:false});
+        if(ue)throw ue;
+      }
+      const {error:fe}=await sb.from("listing_files").upsert({listing_id:id,slot,kind:img?"image":"plan",bucket,path,orig_path:orig,file_name:f.name.slice(0,200),size_bytes:f.size},{onConflict:"listing_id,slot"});
       if(fe)throw fe;
       if(f.oldPath) sb.storage.from(bucket).remove([f.oldPath]);
-      d.files[slot]={name:f.name,size:f.size,path,existing:true};
+      if(f.oldOrig) sb.storage.from("listing-originals").remove([f.oldOrig]);
+      d.files[slot]={name:f.name,size:f.size,path,orig_path:orig,existing:true};
     }
     if(submit){say("Sending for review…");const {error}=await sb.from("listings").update({status:"review"}).eq("id",id);if(error)throw error;}
     await loadMyListings();
@@ -1685,6 +1717,7 @@ function bindScBody(){
     const byB=k=>files.filter(f=>f.kind===k).map(f=>f.path);
     if(byB("plan").length) sb.storage.from("plan-files").remove(byB("plan"));
     if(byB("image").length) sb.storage.from("listing-images").remove(byB("image"));
+    const origs=files.map(f=>f.orig_path).filter(Boolean); if(origs.length) sb.storage.from("listing-originals").remove(origs);
     RS.del=null;await loadMyListings();scRender();toast(`${l.name} was deleted.`);}));
   if(RS.tab==="new"){
     m.querySelectorAll("[data-wiz]").forEach(b=>b.addEventListener("click",()=>{
@@ -1704,7 +1737,7 @@ function bindScBody(){
       const prev=RS.draft.files[k];
       RS.draft.files[k]=!okType?{err:`${f.name} isn't a ${img?"JPG or PNG":"PDF"}. Choose a ${img?"JPG or PNG image":"PDF file"}.`}
         :f.size>(img?20:200)*1048576?{err:`${f.name} is larger than ${img?20:200} MB. Compress it or split the set.`}
-        :{file:f,name:f.name,size:f.size,oldPath:prev?.existing?prev.path:prev?.oldPath};
+        :{file:f,name:f.name,size:f.size,oldPath:prev?.existing?prev.path:prev?.oldPath,oldOrig:prev?.existing?prev.orig_path:prev?.oldOrig};
       RS.err="";scRender();document.getElementById("file-"+k)?.nextElementSibling?.focus();}));
   }
   if(m.querySelector("#c-price")) bindCalc();
@@ -2199,6 +2232,8 @@ document.addEventListener("click",e=>{
 });
 window.addEventListener("popstate",()=>route());
 document.getElementById("navSignOut").addEventListener("click",signOut);
+document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest("img.render,.hero-pic,.ck-sum .pic"))e.preventDefault();});
+document.addEventListener("dragstart",e=>{if(e.target.matches&&e.target.matches("img.render"))e.preventDefault();});
 (()=>{const dd=document.getElementById("navDD"),b=document.getElementById("ddBtn");
   const set=o=>{dd.classList.toggle("open",o);b.setAttribute("aria-expanded",o);};
   b.addEventListener("click",e=>{e.stopPropagation();set(!dd.classList.contains("open"));});
