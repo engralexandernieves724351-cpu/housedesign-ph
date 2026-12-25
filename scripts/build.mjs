@@ -14,7 +14,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const peso = n => "₱" + Math.round(n).toLocaleString("en-PH");
 const template = readFileSync("index.html", "utf8");
 
-function page({ title, desc, path, robots = "index,follow", image = SITE + "/og-image.png", jsonld = null, body = "" }) {
+function page({ title, desc, path, robots = "index,follow", image = SITE + "/og-image.png", imageAlt = "HouseDesign.ph", jsonld = null, body = "" }) {
   let h = template;
   const set = (re, val) => { if (!re.test(h)) throw new Error("template is missing " + re); h = h.replace(re, val); };
   set(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
@@ -22,7 +22,7 @@ function page({ title, desc, path, robots = "index,follow", image = SITE + "/og-
   set(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(title)}">`);
   set(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(desc)}">`);
   set(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${SITE}${path}">`);
-  set(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${esc(image)}">`);
+  set(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${esc(image)}">\n<meta property="og:image:alt" content="${esc(imageAlt)}">`);
   set(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${SITE}${path}">`);
   set(/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="${robots}">`);
   if (jsonld) h = h.replace("</head>", `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>\n</head>`);
@@ -49,10 +49,14 @@ async function liveListings() {
     return [];
   }
 }
-const img = (l, slot) => {
-  const f = (l.listing_files || []).find(x => x.kind === "image" && x.slot === slot);
-  return f ? `${SB_URL}/storage/v1/render/image/public/listing-images/${f.path.split("/").map(encodeURIComponent).join("/")}?width=1200&quality=82` : null;
-};
+const fileOf = (l, slot) => (l.listing_files || []).find(x => x.kind === "image" && x.slot === slot);
+const encPath = p => p.split("/").map(encodeURIComponent).join("/");
+// resized copy for previews (1200 px)
+const img = (l, slot) => { const f = fileOf(l, slot); return f ? `${SB_URL}/storage/v1/render/image/public/listing-images/${encPath(f.path)}?width=1200&quality=82` : null; };
+// the watermarked public copy itself (descriptive file name) for the image sitemap and structured data
+const imgRaw = (l, slot) => { const f = fileOf(l, slot); return f ? `${SB_URL}/storage/v1/object/public/listing-images/${encPath(f.path)}` : null; };
+const SLOTS = [["R1", "Exterior perspective"], ["R2", "Living and dining area"], ["R3", "Kitchen"], ["R4", "Bedroom"], ["R5", "Interior"], ["FP", "Floor plan"]];
+const altFor = (l, label) => `${label} of ${l.name}, a ${l.storeys}-storey ${l.style} house plan for a ${l.lot_w} × ${l.lot_d} m lot`;
 
 const ROUTES = {
   browse: ["Browse House Plans by Lot Size | HouseDesign.ph", "Find a house plan that fits your lot. Filter complete plan sets from PRC-licensed architects by lot width and depth, style, storeys and bedrooms."],
@@ -72,14 +76,17 @@ const today = new Date().toISOString().slice(0, 10);
 const urls = [{ loc: "/", lastmod: today }];
 
 // home
-const planLinks = listings.map(l => `<li><a href="/plans/${l.slug}">${esc(l.name)}</a>: ${esc(l.style)}, ${l.storeys}-storey, ${l.floor_area} sqm, from ${peso(l.price_complete)}</li>`).join("");
+const planCard = l => { const m = img(l, "R1");
+  return `<li><a href="/plans/${l.slug}">${m ? `<img src="${esc(m)}" alt="${esc(altFor(l, "Exterior perspective"))}" width="400" loading="lazy" style="max-width:100%;height:auto"><br>` : ""}${esc(l.name)}</a>: ${esc(l.style)}, ${l.storeys}-storey, ${l.floor_area} sqm floor area, ${l.beds} bedrooms, for a ${l.lot_w} × ${l.lot_d} m lot, from ${peso(l.price_complete)}</li>`; };
+const planLinks = listings.map(planCard).join("");
 write("index.html", page({
   title: "HouseDesign.ph | House Plans from PRC-Licensed Filipino Architects",
-  desc: "Browse and buy complete house plans from PRC-licensed Filipino architects. Instant download after payment, or signed and sealed copies shipped by LBC.",
+  desc: "Browse and buy complete house plans from PRC-licensed Filipino architects. Pay by GCash and download the full set, or order signed and sealed copies shipped by LBC.",
   path: "/",
   jsonld: { "@context": "https://schema.org", "@graph": [
-    { "@type": "WebSite", name: "HouseDesign.ph", url: SITE + "/" },
-    { "@type": "Organization", name: "HouseDesign.ph", url: SITE + "/", logo: SITE + "/apple-touch-icon.png" } ] },
+    { "@type": "WebSite", "@id": SITE + "/#website", name: "HouseDesign.ph", url: SITE + "/", inLanguage: "en-PH", publisher: { "@id": SITE + "/#org" } },
+    { "@type": "Organization", "@id": SITE + "/#org", name: "HouseDesign.ph", url: SITE + "/", logo: SITE + "/apple-touch-icon.png", areaServed: "PH",
+      description: "Online marketplace for complete house plans from PRC-licensed Filipino architects and civil engineers." } ] },
   body: `<div class="wrap" style="padding-block:48px"><h1>House plans from PRC-licensed Filipino architects</h1>
     <p>Complete architectural, structural, electrical and plumbing plans, ready the day you buy.</p>
     <p><a href="/browse">Browse plans</a> · <a href="/how-it-works">How it works</a> · <a href="/sell">Sell your plans</a></p>
@@ -88,7 +95,8 @@ write("index.html", page({
 
 // public routes
 for (const [k, [title, desc]] of Object.entries(ROUTES)) {
-  write(`${k}.html`, page({ title, desc, path: `/${k}`, body: `<div class="wrap" style="padding-block:48px"><h1>${esc(title.split(" | ")[0])}</h1><p>${esc(desc)}</p></div>` }));
+  const extra = k === "browse" && planLinks ? `<h2>Verified house plans</h2><ul>${planLinks}</ul>` : "";
+  write(`${k}.html`, page({ title, desc, path: `/${k}`, body: `<div class="wrap" style="padding-block:48px"><h1>${esc(title.split(" | ")[0])}</h1><p>${esc(desc)}</p>${extra}</div>` }));
   urls.push({ loc: `/${k}`, lastmod: today });
 }
 // private routes: served, never indexed
@@ -99,31 +107,49 @@ for (const [k, title] of Object.entries(PRIVATE)) {
 // one page per live plan
 for (const l of listings) {
   const s = l.sellers, path = `/plans/${l.slug}`, main = img(l, "R1");
-  const title = `${l.name}: ${l.style} House Plan, ${l.floor_area} sqm | HouseDesign.ph`;
-  const desc = `${l.storeys}-storey ${l.style.toLowerCase()} house plan by ${s.shop_name}, ${l.floor_area} sqm floor area, ${l.beds} bedrooms, ${l.baths} toilets, for lots from ${l.lot_w} × ${l.lot_d} m. Complete plans from ${peso(l.price_complete)}.`;
-  const images = ["R1", "R2", "R3", "R4", "R5", "FP"].map(k => img(l, k)).filter(Boolean);
+  const title = `${l.name}: ${l.storeys}-Storey ${l.style} House Plan, ${l.floor_area} sqm | HouseDesign.ph`;
+  const desc = `${l.storeys}-storey ${l.style.toLowerCase()} house plan by ${s.shop_name}: ${l.floor_area} sqm floor area, ${l.beds} bedrooms, ${l.baths} toilets and baths, for lots from ${l.lot_w} × ${l.lot_d} m${l.firewall ? ", firewall ready" : ""}. Complete plans from ${peso(l.price_complete)}.`;
+  const pics = SLOTS.map(([k, label]) => ({ k, label, url: img(l, k), raw: imgRaw(l, k), alt: altFor(l, label) })).filter(x => x.url);
+  const offers = [{ "@type": "Offer", name: "Complete Plans", url: SITE + path, priceCurrency: "PHP", price: String(l.price_complete), availability: "https://schema.org/InStock", seller: { "@type": "Organization", name: s.shop_name } }];
+  if (l.offers_sealed && l.price_sealed) offers.push({ "@type": "Offer", name: "Signed & Sealed, shipped by LBC", url: SITE + path, priceCurrency: "PHP", price: String(l.price_sealed), availability: "https://schema.org/InStock", seller: { "@type": "Organization", name: s.shop_name } });
+  const prop = (name, value, unit) => ({ "@type": "PropertyValue", name, value, ...(unit ? { unitText: unit } : {}) });
   write(`plans/${l.slug}.html`, page({
-    title, desc, path, image: main || undefined,
-    jsonld: { "@context": "https://schema.org", "@type": "Product", name: `${l.name} house plan`, sku: l.slug, category: "House plans",
-      description: l.description || desc, image: images.length ? images : undefined,
-      brand: { "@type": "Brand", name: s.shop_name },
-      offers: { "@type": "Offer", url: SITE + path, priceCurrency: "PHP", price: String(l.price_complete), availability: "https://schema.org/PreOrder",
-        seller: { "@type": "Organization", name: s.shop_name } } },
-    body: `<div class="wrap" style="padding-block:48px"><p><a href="/browse">Browse plans</a></p>
+    title, desc, path, image: main || undefined, imageAlt: pics[0]?.alt || l.name,
+    jsonld: { "@context": "https://schema.org", "@graph": [
+      { "@type": "Product", "@id": SITE + path + "#plan", name: `${l.name} house plan`, sku: l.slug, category: "House plans", url: SITE + path,
+        description: l.description || desc,
+        image: pics.length ? pics.map(p => ({ "@type": "ImageObject", contentUrl: p.raw, url: p.url, caption: p.alt })) : undefined,
+        brand: { "@type": "Brand", name: s.shop_name },
+        additionalProperty: [prop("Style", l.style), prop("Storeys", l.storeys), prop("Floor area", l.floor_area, "sqm"), prop("Bedrooms", l.beds), prop("Toilets and baths", l.baths),
+          prop("Minimum lot", `${l.lot_w} × ${l.lot_d}`, "m"), prop("Firewall ready", l.firewall ? "Yes" : "No"),
+          prop("Includes", "Architectural, structural, electrical and plumbing plans (PDF)")],
+        offers },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
+        { "@type": "ListItem", position: 2, name: "Browse plans", item: SITE + "/browse" },
+        { "@type": "ListItem", position: 3, name: l.name, item: SITE + path } ] } ] },
+    body: `<div class="wrap" style="padding-block:48px">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/browse">Browse plans</a> / ${esc(l.name)}</nav>
       <h1>${esc(l.name)}</h1>
-      ${main ? `<img src="${esc(main)}" alt="Exterior of ${esc(l.name)}" style="max-width:100%;height:auto">` : ""}
-      <p>${esc(l.style)} · ${l.storeys}-storey · ${l.floor_area} sqm · ${l.beds} bedrooms · ${l.baths} toilets · minimum lot ${l.lot_w} × ${l.lot_d} m</p>
-      <p>Complete Plans: ${peso(l.price_complete)}${l.offers_sealed ? ` · Signed &amp; Sealed: ${peso(l.price_sealed)}` : ""}</p>
-      <p>Sold by ${esc(s.shop_name)}, PRC-licensed ${esc(s.profession.toLowerCase())}, ${esc(s.place)}.</p>
-      ${l.description ? `<p>${esc(l.description)}</p>` : ""}</div>`,
+      <p>${l.storeys}-storey ${esc(l.style)} house plan by ${esc(s.shop_name)}, PRC-licensed ${esc(s.profession.toLowerCase())}, ${esc(s.place)}.</p>
+      ${pics.map(p => `<figure><img src="${esc(p.url)}" alt="${esc(p.alt)}" width="1200" loading="lazy" style="max-width:100%;height:auto"><figcaption>${esc(p.label)}</figcaption></figure>`).join("")}
+      <h2>Plan details</h2>
+      <ul><li>Style: ${esc(l.style)}</li><li>Storeys: ${l.storeys}</li><li>Floor area: ${l.floor_area} sqm</li><li>Bedrooms: ${l.beds}</li><li>Toilets and baths: ${l.baths}</li>
+        <li>Minimum lot: ${l.lot_w} × ${l.lot_d} m</li><li>Firewall ready: ${l.firewall ? "Yes" : "No"}</li></ul>
+      <h2>What's included</h2>
+      <ul><li>Architectural, structural, electrical and plumbing plans, each as its own PDF</li><li>Full-resolution renders</li>
+        <li>Complete Plans: ${peso(l.price_complete)}</li>${l.offers_sealed ? `<li>Signed &amp; Sealed, shipped by LBC: ${peso(l.price_sealed)}</li>` : ""}</ul>
+      ${l.description ? `<h2>About this plan</h2><p>${esc(l.description)}</p>` : ""}
+      <p><a href="/browse">See more house plans</a></p></div>`,
   }));
-  urls.push({ loc: path, lastmod: (l.updated_at || today).slice(0, 10) });
+  urls.push({ loc: path, lastmod: (l.updated_at || today).slice(0, 10), images: pics.map(p => p.raw) });
 }
 
 // fallback for sample plans and unknown addresses: the app still works, search engines skip it
 write("404.html", page({ title: "HouseDesign.ph", desc: "House plans from PRC-licensed Filipino architects.", path: "/", robots: "noindex,follow" }));
 
-write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+const xesc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.map(u => `  <url><loc>${SITE}${u.loc}</loc><lastmod>${u.lastmod}</lastmod>${(u.images || []).map(i => `<image:image><image:loc>${xesc(i)}</image:loc></image:image>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /seller-center\nDisallow: /sign-in\nDisallow: /reset-password\nDisallow: /checkout\nDisallow: /orders\n\nSitemap: ${SITE}/sitemap.xml\n`);
 for (const a of ASSETS) if (existsSync(a)) copyFileSync(a, join(OUT, a));
 console.log(`Built ${listings.length} plan page(s), ${urls.length} sitemap URL(s).`);

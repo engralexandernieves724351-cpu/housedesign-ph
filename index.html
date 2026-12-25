@@ -716,7 +716,7 @@ function interior(p,room){
 }
 function planViews(p){
   if(p.real){const L=[["R1","Exterior perspective"],["R2","Living and dining"],["R3","Kitchen"],["R4","Bedroom"],["R5","More renders"],["FP","Floor plan, no dimensions"]];
-    const v=L.filter(([k])=>p.images[k]).map(([k,l])=>[l,`<img class="render" ${imgSet(p,k,"(max-width: 860px) 100vw, 620px")} alt="${l}, ${esc(p.name)}" decoding="async" draggable="false">`]);
+    const v=L.filter(([k])=>p.images[k]).map(([k,l])=>[l,`<img class="render" ${imgSet(p,k,"(max-width: 860px) 100vw, 620px")} alt="${esc(altFor(p,l))}" decoding="async" draggable="false">`]);
     return v.length?v:[["Exterior perspective",elevation(p,{w:400,h:260,sheet:true})]];}
   const v=[["Exterior perspective",elevation(p,{w:400,h:260,sheet:true})]];
   if(p.interiors) v.push(["Living and dining",interior(p,"living")],["Kitchen",interior(p,"kitchen")],["Bedroom",interior(p,"bedroom")]);
@@ -780,7 +780,7 @@ function viewHome(){
         <button class="btn" type="submit">Explore plans</button>
       </form>
     </div>
-    <div class="sheet hero-sheet"><div class="frame">${hero.real?`<a class="hero-pic" href="/plans/${hero.slug}" aria-label="View ${esc(hero.name)}"><img class="render" ${imgSet(hero,"R1","(max-width: 900px) 100vw, 620px")} alt="Exterior of ${esc(hero.name)}" fetchpriority="high" decoding="async" draggable="false"></a>`:elevation(hero,{w:520,h:330,sheet:true})}
+    <div class="sheet hero-sheet"><div class="frame">${hero.real?`<a class="hero-pic" href="/plans/${hero.slug}" aria-label="View ${esc(hero.name)}"><img class="render" ${imgSet(hero,"R1","(max-width: 900px) 100vw, 620px")} alt="${esc(altFor(hero,"Exterior perspective"))}" fetchpriority="high" decoding="async" draggable="false"></a>`:elevation(hero,{w:520,h:330,sheet:true})}
       ${hero.real?`<div class="tblock"><div><span>Project</span><b><a href="/plans/${hero.slug}" style="color:inherit;text-decoration:none">${esc(hero.name)}</a></b></div><div><span>Lot</span><b class="num">${hero.lotW} × ${hero.lotD} m</b></div><div><span>From</span><b class="num">${peso(hero.t1)}</b></div><div><span>Status</span><b>Verified</b></div></div>`
       :`<div class="tblock"><div><span>Project</span><b>${esc(hero.name)}</b></div><div><span>Sheet</span><b>A-3</b></div><div><span>Lot</span><b class="num">${hero.lotW} × ${hero.lotD} m</b></div><div><span>Status</span><b>Sample</b></div></div>`}
     </div></div>
@@ -1103,6 +1103,9 @@ const imgURL=(path,w)=>sb.storage.from("listing-images").getPublicUrl(path,w?{tr
 const imgSet=(p,k,sizes)=>{const path=p.imgPath&&p.imgPath[k];if(!path)return `src="${esc(p.images[k])}"`;
   return `src="${esc(imgURL(path,800))}" srcset="${[400,800,1200,1600].map(w=>`${esc(imgURL(path,w))} ${w}w`).join(", ")}" sizes="${sizes}"`;};
 const wm=()=>`<span class="wm" aria-hidden="true">HOUSEDESIGN.PH</span>`;
+/* SEO: descriptive image file names and alt text */
+const IMG_SEO={R1:"exterior",R2:"living-dining",R3:"kitchen",R4:"bedroom",R5:"interior",FP:"floor-plan"};
+const altFor=(p,label)=>`${label} of ${p.name}, a ${p.storeys}-storey ${p.style} house plan for a ${p.lotW} × ${p.lotD} m lot`;
 /* public web copy of a render: max 1600 px, watermark printed into the image. Original goes to private storage. */
 async function makeWebCopy(file,shop){
   const bmp=await createImageBitmap(file);const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));
@@ -1171,7 +1174,7 @@ async function loadLive(){
   REAL_LOADED=true;
 }
 function art(p,o){
-  if(p.real&&p.images&&p.images.R1) return `<img class="render" ${imgSet(p,"R1","(max-width: 600px) 100vw, (max-width: 1100px) 45vw, 340px")} alt="Exterior of ${esc(p.name)}" loading="lazy" decoding="async" draggable="false">`;
+  if(p.real&&p.images&&p.images.R1) return `<img class="render" ${imgSet(p,"R1","(max-width: 600px) 100vw, (max-width: 1100px) 45vw, 340px")} alt="${esc(altFor(p,"Exterior perspective"))}" loading="lazy" decoding="async" draggable="false">`;
   return elevation(p,o);
 }
 
@@ -1289,7 +1292,7 @@ const OSTAT={awaiting_payment:["Waiting for payment","wait"],submitted:["Checkin
 function startCheckout(p,tier){Object.assign(CK,{slug:p.slug,tier,order:null,orderId:null,pending:true,err:"",busy:""});ckSave();
   if(!ME.user){AUTH_MODE="up";returnTo="checkout";go("sign-in");return;} go("checkout");}
 function ckSummary(name,sealed,amount,p){
-  return `<aside class="panel ck-sum">${p&&p.images&&p.images.R1?`<div class="pic"><img class="render" ${imgSet(p,"R1","400px")} alt="Exterior of ${esc(name)}"></div>`:""}
+  return `<aside class="panel ck-sum">${p&&p.images&&p.images.R1?`<div class="pic"><img class="render" ${imgSet(p,"R1","400px")} alt="${esc(altFor(p,"Exterior perspective"))}"></div>`:""}
     <span class="eyebrow">Your order</span><h3 style="margin:6px 0 0">${esc(name)}</h3>
     <p class="note">${sealed?"Signed &amp; Sealed, LBC included":"Complete Plans"}</p>
     <ul><li>Architectural, structural, electrical and plumbing PDFs</li><li>Full-resolution renders</li>${sealed?"<li>Signed and sealed hard copy shipped by LBC</li>":""}<li>Files unlock in My orders once payment is confirmed</li></ul>
@@ -1633,10 +1636,10 @@ async function saveListing(submit){
       i++;say(`Uploading ${i} of ${todo.length}: ${f.name}`);
       const img=IMG_SLOTS.includes(slot),bucket=img?"listing-images":"plan-files";
       const ext=(f.name.split(".").pop()||(img?"jpg":"pdf")).toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5)||(img?"jpg":"pdf");
-      const ts=Date.now(),path=img?`${uid}/${id}/${slot}-${ts}.jpg`:`${uid}/${id}/${slot}-${ts}.${ext}`;
+      const ts=Date.now(),base=`${slugify(d.name).slice(0,60)||"house-plan"}-${IMG_SEO[slot]||slot.toLowerCase()}`,path=img?`${uid}/${id}/${base}-${ts}.jpg`:`${uid}/${id}/${slot}-${ts}.${ext}`;
       let orig=null;
       if(img){
-        orig=`${uid}/${id}/${slot}-${ts}.${ext}`;
+        orig=`${uid}/${id}/${base}-${ts}.${ext}`;
         const {error:oe}=await sb.storage.from("listing-originals").upload(orig,f.file,{contentType:f.file.type||"image/jpeg",upsert:false});
         if(oe)throw oe;
         say(`Adding watermark ${i} of ${todo.length}: ${f.name}`);
