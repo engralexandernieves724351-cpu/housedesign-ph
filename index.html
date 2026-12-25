@@ -471,7 +471,7 @@ table.t td .sub{display:block;font-size:.78rem;color:var(--ink-2)}
 <body>
 
 
-<div class="strip"><div class="wrap"><b>Now open.</b><span>Pay by GCash for verified plans. Plans marked Sample are examples only.</span></div></div>
+<div class="strip"><div class="wrap"><span>Skip months of design. Get complete house plans today, signed &amp; sealed for your building permit.</span></div></div>
 
 <header class="top">
   <div class="wrap" style="position:relative">
@@ -917,7 +917,7 @@ function viewBrowse(){
 function renderResults(){
   const r=filtered(); const el=document.getElementById("results"); if(!el) return;
   const nv=r.filter(p=>p.real).length, ns=r.length-nv;
-  document.getElementById("count").textContent=nv?`${nv} verified plan${nv>1?"s":""} · ${ns} sample${ns===1?"":"s"}`:`${r.length} of ${PLANS.length} sample plans`;
+  document.getElementById("count").textContent=nv?`${nv} verified plan${nv>1?"s":""} · ${ns} sample${ns===1?"":"s"} (samples are examples only, not for sale)`:`${r.length} of ${PLANS.length} sample plans`;
   el.innerHTML=r.length?r.map(card).join(""):`<div class="empty" style="grid-column:1/-1">No plan fits those filters yet. Try a larger lot or clear a filter.</div>`;
 }
 function bindBrowse(){
